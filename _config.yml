@@ -11,7 +11,7 @@ url: ""
 
 # Endereço do Google Apps Script que recebe as inscrições.
 # Enquanto estiver vazio, o formulário mostra "inscrições abrem em breve".
-signup_endpoint: ""
+signup_endpoint: "https://script.google.com/macros/s/AKfycbxnOVfJKtkAj_JO19MCpI_am-1mwX_9HoBu6V9cD8HwGQSOQ_hjqBfNwOOv2nMjXAUX/exec"
 
 # Cada edição fica em /edicoes/ano/mes/dia/
 permalink: /edicoes/:year/:month/:day/
@@ -24,3 +24,4 @@ kramdown:
 exclude:
   - README.md
   - .gitignore
+  - apps-script/
