@@ -1,0 +1,26 @@
+# Configurações do site da Daily Quest
+title: Daily Quest
+description: As principais notícias de games, lançamentos e promoções em 5 minutos de leitura.
+lang: pt-BR
+timezone: America/Sao_Paulo
+
+# Enquanto o site estiver em seuusuario.github.io/dailyquest, deixe baseurl como "/dailyquest".
+# Quando o domínio dailyquest.com.br estiver conectado, troque para baseurl: ""
+baseurl: "/dailyquest"
+url: ""
+
+# Endereço do Google Apps Script que recebe as inscrições.
+# Enquanto estiver vazio, o formulário mostra "inscrições abrem em breve".
+signup_endpoint: ""
+
+# Cada edição fica em /edicoes/ano/mes/dia/
+permalink: /edicoes/:year/:month/:day/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+exclude:
+  - README.md
+  - .gitignore

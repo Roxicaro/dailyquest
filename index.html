@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{% assign meses = "jan,fev,mar,abr,mai,jun,jul,ago,set,out,nov,dez" | split: "," %}
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-kicker">Newsletter gratuita de games</p>
+    <h1>Tudo o que importa em games, em 5 minutos.</h1>
+    <p class="hero-lead">Notícias, lançamentos, promoções e jogos grátis da semana. Escrito em português, direto no seu e-mail, sem enrolação.</p>
+    {% include signup.html id="hero" %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">Em cada edição</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Notícias essenciais</h3>
+        <p>O destaque do dia e as principais notícias resumidas, com link para a fonte.</p>
+      </div>
+      <div class="feature">
+        <h3>Lançamentos</h3>
+        <p>O que chega aos consoles e ao PC na semana, com datas e plataformas.</p>
+      </div>
+      <div class="feature">
+        <h3>Promoções em reais</h3>
+        <p>Os melhores descontos nas lojas oficiais, com preço antigo e novo.</p>
+      </div>
+      <div class="feature">
+        <h3>Jogos grátis</h3>
+        <p>Epic, PS Plus, Game Pass e outros: o que resgatar e até quando.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">Últimas edições</h2>
+    <ul class="edition-list">
+      {% for post in site.posts limit: 5 %}
+      {% assign mes_idx = post.date | date: "%-m" | minus: 1 %}
+      <li>
+        <a href="{{ post.url | relative_url }}">
+          <span class="el-date">#{{ post.numero }} · {{ post.date | date: "%-d" }} {{ meses[mes_idx] }} {{ post.date | date: "%Y" }}</span>
+          <span class="el-title">{{ post.title }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <a class="more" href="{{ '/edicoes/' | relative_url }}">Ver todas as edições</a>
+  </div>
+</section>

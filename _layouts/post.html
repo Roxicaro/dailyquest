@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{% assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," %}
+{% assign mes_idx = page.date | date: "%-m" | minus: 1 %}
+<article class="edition wrap-narrow">
+  <p class="edition-meta">Edição #{{ page.numero }} · {{ page.date | date: "%-d" }} de {{ meses[mes_idx] }} de {{ page.date | date: "%Y" }}</p>
+  <h1 class="edition-title">{{ page.title }}</h1>
+  <div class="edition-body">
+    {{ content }}
+  </div>
+</article>
+
+<section class="wrap-narrow">
+  {% include signup.html titulo="Receba a próxima edição no seu e-mail" %}
+</section>

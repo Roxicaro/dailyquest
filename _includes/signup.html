@@ -1,0 +1,13 @@
+<div class="signup-box" id="inscrever">
+  <h2 class="signup-title">{{ include.titulo | default: "Inscreva-se de graça" }}</h2>
+  <p class="signup-sub">Notícias, lançamentos e promoções de games. Leitura de 5 minutos, direto no seu e-mail.</p>
+  <form class="signup-form" novalidate>
+    <label class="sr-only" for="email-{{ include.id | default: 'a' }}">Seu e-mail</label>
+    <input id="email-{{ include.id | default: 'a' }}" type="email" name="email" placeholder="seu@email.com" autocomplete="email" required>
+    <!-- campo invisível contra robôs -->
+    <input type="text" name="site_url" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <button type="submit">Inscrever</button>
+  </form>
+  <p class="signup-msg" role="status" aria-live="polite"></p>
+  <p class="signup-legal">Gratuito. Cancele quando quiser. Veja a <a href="{{ '/privacidade/' | relative_url }}">política de privacidade</a>.</p>
+</div>

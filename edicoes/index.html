@@ -1,0 +1,23 @@
+---
+layout: default
+title: Edições
+---
+{% assign meses = "jan,fev,mar,abr,mai,jun,jul,ago,set,out,nov,dez" | split: "," %}
+<section class="page wrap-narrow">
+  <h1>Todas as edições</h1>
+  <ul class="edition-list">
+    {% for post in site.posts %}
+    {% assign mes_idx = post.date | date: "%-m" | minus: 1 %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <span class="el-date">#{{ post.numero }} · {{ post.date | date: "%-d" }} {{ meses[mes_idx] }} {{ post.date | date: "%Y" }}</span>
+        <span class="el-title">{{ post.title }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="wrap-narrow">
+  {% include signup.html id="arquivo" %}
+</section>

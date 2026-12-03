@@ -1,0 +1,124 @@
+:root {
+  --bg: #0e1014;
+  --surface: #161a21;
+  --surface-2: #1d222b;
+  --border: #2a303b;
+  --text: #e9e7e3;
+  --muted: #9aa1ad;
+  --accent: #f5b301;
+  --accent-ink: #1a1400;
+  --ok: #4cc38a;
+  --erro: #ff6b6b;
+  --radius: 10px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.65;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+img { max-width: 100%; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.wrap-narrow { max-width: 700px; margin: 0 auto; padding: 0 20px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Cabeçalho */
+.site-header { border-bottom: 1px solid var(--border); background: rgba(14, 16, 20, .92); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(6px); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: .02em; text-transform: uppercase; }
+.logo-mark { width: 14px; height: 14px; background: var(--accent); box-shadow: 6px 6px 0 rgba(245, 179, 1, .35); }
+.nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--text); }
+.nav .nav-cta { color: var(--accent-ink); background: var(--accent); padding: 7px 14px; border-radius: 999px; font-weight: 700; }
+.nav .nav-cta:hover { color: var(--accent-ink); filter: brightness(1.08); }
+
+/* Hero */
+.hero { padding: 72px 0 40px; }
+.hero-kicker { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px; }
+.hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -.02em; max-width: 14em; }
+.hero-lead { color: var(--muted); font-size: 19px; max-width: 34em; margin: 0 0 30px; }
+
+/* Caixa de inscrição */
+.signup-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; margin: 8px 0 48px; }
+.hero .signup-box { max-width: 560px; background: transparent; border: 0; padding: 0; margin: 0; }
+.hero .signup-title, .hero .signup-sub { display: none; }
+.signup-title { margin: 0 0 6px; font-size: 22px; }
+.signup-sub { margin: 0 0 16px; color: var(--muted); font-size: 16px; }
+.signup-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.signup-form input[type=email] {
+  flex: 1 1 240px; min-width: 0; font: inherit; color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+}
+.signup-form input[type=email]:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.signup-form button {
+  font: inherit; font-weight: 800; color: var(--accent-ink); background: var(--accent);
+  border: 0; border-radius: 8px; padding: 12px 22px; cursor: pointer;
+}
+.signup-form button:hover { filter: brightness(1.08); }
+.signup-form button:disabled { opacity: .6; cursor: wait; }
+.hp { position: absolute; left: -9999px; }
+.signup-msg { min-height: 1.4em; margin: 10px 0 0; font-size: 15px; }
+.signup-msg.ok { color: var(--ok); }
+.signup-msg.erro { color: var(--erro); }
+.signup-msg.aviso { color: var(--accent); }
+.signup-legal { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+
+/* Seções da home */
+.section { padding: 32px 0 56px; border-top: 1px solid var(--border); }
+.section-title { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.feature { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.feature h3 { margin: 0 0 6px; font-size: 18px; }
+.feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* Lista de edições */
+.edition-list { list-style: none; margin: 0; padding: 0; }
+.edition-list li { border-bottom: 1px solid var(--border); }
+.edition-list a { display: flex; gap: 18px; align-items: baseline; padding: 16px 0; text-decoration: none; color: var(--text); }
+.edition-list a:hover .el-title { color: var(--accent); }
+.el-date { color: var(--muted); font-size: 14px; min-width: 7.5em; font-variant-numeric: tabular-nums; }
+.el-title { font-weight: 700; }
+.more { display: inline-block; margin-top: 18px; font-weight: 700; }
+
+/* Página de edição */
+.edition { padding: 48px 20px 16px; }
+.edition-meta { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; }
+.edition-title { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 28px; letter-spacing: -.01em; }
+.edition-body h2 {
+  font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+  margin: 40px 0 12px;
+}
+.edition-body hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0; }
+.edition-body ul { padding-left: 1.2em; }
+.edition-body li { margin: 0 0 12px; }
+.edition-body del { color: var(--muted); }
+.edition-body em { color: #d7d4cf; }
+
+/* Páginas simples */
+.page { padding: 48px 20px 64px; }
+.page h1 { font-size: clamp(28px, 5vw, 38px); margin: 0 0 20px; }
+.page h2 { font-size: 20px; margin: 32px 0 8px; }
+
+/* Rodapé */
+.site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 28px 20px; }
+.footer-inner p { margin: 0; }
+.footer-inner a { color: var(--muted); }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .hero { padding: 48px 0 28px; }
+  .nav a:not(.nav-cta) { display: none; }
+  .signup-form button { width: 100%; }
+  .edition-list a { flex-direction: column; gap: 2px; }
+}

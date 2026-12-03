@@ -1,0 +1,34 @@
+---
+layout: default
+title: Política de privacidade
+permalink: /privacidade/
+---
+<section class="page wrap-narrow" markdown="1">
+
+# Política de privacidade
+
+A Daily Quest leva a sua privacidade a sério. Esta página explica, de forma simples, quais dados coletamos e o que fazemos com eles, de acordo com a Lei Geral de Proteção de Dados (LGPD).
+
+## Quais dados coletamos
+
+Apenas o seu **endereço de e-mail**, informado por você ao se inscrever, e a data da inscrição. Os e-mails podem registrar se a mensagem foi aberta e quais links foram clicados, de forma agregada, para sabermos quais conteúdos interessam mais aos leitores.
+
+## Para que usamos
+
+Somente para enviar a newsletter Daily Quest e comunicações sobre ela. **Não vendemos, alugamos nem compartilhamos o seu e-mail** com anunciantes ou terceiros. Os anunciantes aparecem dentro da newsletter, mas não recebem dados dos leitores.
+
+## Serviços que usamos
+
+Para guardar a lista de inscritos e entregar os e-mails, usamos serviços de terceiros (como Google e um serviço de envio de e-mails), que tratam os dados apenas para essa finalidade.
+
+## Seus direitos
+
+Você pode **cancelar a inscrição a qualquer momento** pelo link presente no final de cada e-mail. Também pode pedir a correção ou a exclusão dos seus dados respondendo qualquer edição.
+
+## Contato
+
+Dúvidas sobre esta política: responda qualquer e-mail da Daily Quest.
+
+*Última atualização: dezembro de 2026.*
+
+</section>
