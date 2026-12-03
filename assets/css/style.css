@@ -35,7 +35,7 @@ img { max-width: 100%; }
 .site-header { border-bottom: 1px solid var(--border); background: rgba(14, 16, 20, .92); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(6px); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .logo { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: .02em; text-transform: uppercase; }
-.logo-mark { width: 14px; height: 14px; background: var(--accent); box-shadow: 6px 6px 0 rgba(245, 179, 1, .35); }
+.logo-mark { width: 24px; height: 24px; color: var(--accent); flex: none; }
 .nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
 .nav a { color: var(--muted); text-decoration: none; }
 .nav a:hover { color: var(--text); }

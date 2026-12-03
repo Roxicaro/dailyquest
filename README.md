@@ -35,4 +35,4 @@ Site da newsletter Daily Quest, publicado com GitHub Pages (Jekyll). O GitHub mo
 ## Configurações pendentes
 
 - `signup_endpoint` em `_config.yml`: endereço do Google Apps Script que recebe as inscrições. Enquanto estiver vazio, o formulário avisa que as inscrições abrem em breve.
-- `baseurl` em `_config.yml`: deixe `"/dailyquest"` enquanto o site estiver em `seuusuario.github.io/dailyquest`. Quando o domínio próprio estiver conectado, troque para `""`.
+- `baseurl` em `_config.yml`: fica `""` porque o site usa o domínio próprio dailyquest.com.br (arquivo `CNAME`).

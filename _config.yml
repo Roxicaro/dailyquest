@@ -6,12 +6,15 @@ timezone: America/Sao_Paulo
 
 # Enquanto o site estiver em seuusuario.github.io/dailyquest, deixe baseurl como "/dailyquest".
 # Quando o domínio dailyquest.com.br estiver conectado, troque para baseurl: ""
-baseurl: "/dailyquest"
-url: ""
+baseurl: ""
+url: "https://dailyquest.com.br"
 
 # Endereço do Google Apps Script que recebe as inscrições.
 # Enquanto estiver vazio, o formulário mostra "inscrições abrem em breve".
 signup_endpoint: "https://script.google.com/macros/s/AKfycbxnOVfJKtkAj_JO19MCpI_am-1mwX_9HoBu6V9cD8HwGQSOQ_hjqBfNwOOv2nMjXAUX/exec"
+
+# Contagem de visitas sem cookies (Cloudflare Web Analytics). Deixe vazio para desligar.
+cloudflare_analytics_token: "be807d6dd09b4094863fb96ed82ca1c9"
 
 # Cada edição fica em /edicoes/ano/mes/dia/
 permalink: /edicoes/:year/:month/:day/

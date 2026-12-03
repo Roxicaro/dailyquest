@@ -13,6 +13,10 @@ A Daily Quest leva a sua privacidade a sério. Esta página explica, de forma si
 
 Apenas o seu **endereço de e-mail**, informado por você ao se inscrever, e a data da inscrição. Os e-mails podem registrar se a mensagem foi aberta e quais links foram clicados, de forma agregada, para sabermos quais conteúdos interessam mais aos leitores.
 
+## Contagem de visitas no site
+
+Para saber quantas pessoas visitam o site e quais páginas são mais lidas, usamos o Cloudflare Web Analytics. Ele **não usa cookies** e não identifica quem você é: conta apenas visitas de forma agregada (página acessada, país, tipo de dispositivo e site de origem).
+
 ## Para que usamos
 
 Somente para enviar a newsletter Daily Quest e comunicações sobre ela. **Não vendemos, alugamos nem compartilhamos o seu e-mail** com anunciantes ou terceiros. Os anunciantes aparecem dentro da newsletter, mas não recebem dados dos leitores.

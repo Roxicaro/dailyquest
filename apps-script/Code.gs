@@ -8,14 +8,17 @@
  *   1. O site envia o e-mail (POST).          -> status "pendente" + e-mail de confirmação
  *   2. O leitor clica no link de confirmação. -> status "confirmado"
  *   3. O leitor clica em "cancelar inscrição". -> status "descadastrado"
+ *
+ * Quem confirma também é copiado para o Resend, que envia as edições
+ * (veja a seção "Resend" mais abaixo).
  */
 
 const CONFIG = {
   SHEET_NAME: 'Inscritos',
-  SITE_URL: 'https://roxicaro.github.io/dailyquest/',
+  SITE_URL: 'https://dailyquest.com.br/',
   NEWSLETTER: 'Daily Quest',
   // Tempo mínimo entre dois e-mails de confirmação para o mesmo endereço.
-  RESEND_MINUTES: 10,
+  REENVIO_MINUTOS: 10,
 };
 
 const COLS = [
@@ -66,7 +69,7 @@ function doPost(e) {
       const rec = readRow_(sh, row);
       if (rec.status === 'confirmado') return text_('ok');
       const last = rec.ultimo_envio_confirmacao ? new Date(rec.ultimo_envio_confirmacao) : null;
-      if (last && now - last < CONFIG.RESEND_MINUTES * 60 * 1000) return text_('ok');
+      if (last && now - last < CONFIG.REENVIO_MINUTOS * 60 * 1000) return text_('ok');
       token = newToken_();
       writeFields_(sh, row, {
         status: 'pendente',
@@ -132,6 +135,7 @@ function confirm_(token) {
     const rec = readRow_(sh, row);
     if (rec.status !== 'confirmado') {
       writeFields_(sh, row, { status: 'confirmado', confirmacao: new Date(), descadastro: '' });
+      resendAdicionar_(rec.email);
     }
     return true;
   } finally {
@@ -148,10 +152,116 @@ function unsubscribe_(token) {
     const row = findRow_(sh, 'token', token, true);
     if (!row) return false;
     writeFields_(sh, row, { status: 'descadastrado', descadastro: new Date() });
+    resendDescadastrar_(readRow_(sh, row).email);
     return true;
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ---------- Resend (envio das edições) ----------
+ *
+ * Os inscritos confirmados são copiados para o Resend, que envia as edições.
+ * A planilha continua sendo a lista principal.
+ *
+ * Configuração (uma vez):
+ *   1. No editor: Configurações do projeto (engrenagem) > Propriedades do script >
+ *      adicione RESEND_API_KEY com a chave do Resend (permissão "Full access").
+ *   2. Rode a função configurarResend.
+ *   3. Rode a função sincronizarConfirmados para enviar quem já confirmou.
+ */
+
+const RESEND_API = 'https://api.resend.com';
+const RESEND_SEGMENT_NAME = 'Daily Quest';
+
+/** Cria (ou encontra) o segmento "Daily Quest" no Resend e guarda o ID. */
+function configurarResend() {
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('RESEND_API_KEY')) {
+    throw new Error('Adicione a propriedade RESEND_API_KEY nas configurações do projeto.');
+  }
+  const lista = resendApi_('get', '/segments');
+  if (lista.code !== 200) throw new Error('Erro ao listar segmentos: ' + lista.code + ' ' + lista.text);
+  let seg = (lista.json.data || []).filter(function (s) { return s.name === RESEND_SEGMENT_NAME; })[0];
+  if (!seg) {
+    const criado = resendApi_('post', '/segments', { name: RESEND_SEGMENT_NAME });
+    if (criado.code >= 300) throw new Error('Erro ao criar segmento: ' + criado.code + ' ' + criado.text);
+    seg = criado.json;
+  }
+  props.setProperty('RESEND_SEGMENT_ID', seg.id);
+  Logger.log('Resend configurado. Segmento "%s": %s', RESEND_SEGMENT_NAME, seg.id);
+}
+
+/** Envia ao Resend todos os inscritos confirmados da planilha. Pode rodar mais de uma vez. */
+function sincronizarConfirmados() {
+  const sh = getSheet_();
+  const last = sh.getLastRow();
+  if (last < 2) return Logger.log('Nenhum inscrito ainda.');
+  const rows = sh.getRange(2, 1, last - 1, COLS.length).getValues();
+  let ok = 0, falhas = 0;
+  rows.forEach(function (r) {
+    const email = r[COLS.indexOf('email')];
+    const status = r[COLS.indexOf('status')];
+    const certo = status === 'confirmado' ? resendAdicionar_(email)
+      : status === 'descadastrado' ? resendDescadastrar_(email) : null;
+    if (certo === true) ok++;
+    if (certo === false) falhas++;
+    Utilities.sleep(150); // respeita o limite de requisições do Resend
+  });
+  Logger.log('Sincronização concluída: %s ok, %s falhas.', ok, falhas);
+}
+
+/** Adiciona (ou reativa) o contato no Resend e no segmento. Retorna true se deu certo. */
+function resendAdicionar_(email) {
+  const segId = PropertiesService.getScriptProperties().getProperty('RESEND_SEGMENT_ID');
+  if (!segId) return false; // Resend ainda não configurado
+  try {
+    const path = '/contacts/' + encodeURIComponent(email);
+    const atual = resendApi_('get', path);
+    if (atual.code === 404) {
+      const r = resendApi_('post', '/contacts', { email: email, unsubscribed: false, segments: [{ id: segId }] });
+      if (r.code >= 300) throw new Error(r.code + ' ' + r.text);
+    } else if (atual.code === 200) {
+      const u = resendApi_('patch', path, { unsubscribed: false });
+      if (u.code >= 300) throw new Error(u.code + ' ' + u.text);
+      resendApi_('post', path + '/segments/' + segId); // se já estiver no segmento, tudo bem
+    } else {
+      throw new Error(atual.code + ' ' + atual.text);
+    }
+    return true;
+  } catch (err) {
+    Logger.log('Falha ao adicionar %s no Resend: %s', email, err);
+    return false;
+  }
+}
+
+/** Marca o contato como descadastrado no Resend. Retorna true se deu certo. */
+function resendDescadastrar_(email) {
+  if (!PropertiesService.getScriptProperties().getProperty('RESEND_API_KEY')) return false;
+  try {
+    const r = resendApi_('patch', '/contacts/' + encodeURIComponent(email), { unsubscribed: true });
+    if (r.code >= 300 && r.code !== 404) throw new Error(r.code + ' ' + r.text);
+    return true;
+  } catch (err) {
+    Logger.log('Falha ao descadastrar %s no Resend: %s', email, err);
+    return false;
+  }
+}
+
+function resendApi_(method, path, body) {
+  const key = PropertiesService.getScriptProperties().getProperty('RESEND_API_KEY');
+  const opts = {
+    method: method,
+    headers: { Authorization: 'Bearer ' + key },
+    contentType: 'application/json',
+    muteHttpExceptions: true,
+  };
+  if (body) opts.payload = JSON.stringify(body);
+  const res = UrlFetchApp.fetch(RESEND_API + path, opts);
+  const text = res.getContentText();
+  let json = null;
+  try { json = JSON.parse(text); } catch (e) { /* resposta sem JSON */ }
+  return { code: res.getResponseCode(), text: text, json: json };
 }
 
 function sendConfirmation_(email, token) {
