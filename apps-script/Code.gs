@@ -337,7 +337,7 @@ function enviarBoasVindasTeste() {
 
 function textoBoasVindas_(sair) {
   return 'Inscrição confirmada. Bem-vindo à ' + CONFIG.NEWSLETTER + '!\n\n' +
-    'Todo dia, às 11h, você recebe em 5 minutos de leitura: as principais notícias de games, ' +
+    'Todo dia, por volta das 11h, você recebe em 5 minutos de leitura: as principais notícias de games, ' +
     'os lançamentos da semana, as melhores promoções nas lojas brasileiras e os jogos grátis do momento.\n\n' +
     'Uma dica: se este e-mail caiu na aba Promoções do Gmail, arraste-o para a aba Principal. ' +
     'Assim as próximas edições chegam direto lá.\n\n' +
@@ -358,7 +358,7 @@ function htmlBoasVindas_(sair) {
       fonte + 'color:#333333;max-width:685px;padding:0 20px;">' +
     '<tr><td style="padding:0;text-align:left;' + fonte + 'font-size:17px;line-height:26px;color:#333333;">' +
     p + '<strong>Inscrição confirmada. Bem-vindo à ' + esc_(CONFIG.NEWSLETTER) + '!</strong></p>' +
-    p + 'Todo dia, às 11h, você recebe em 5 minutos de leitura: as principais notícias de games, ' +
+    p + 'Todo dia, por volta das 11h, você recebe em 5 minutos de leitura: as principais notícias de games, ' +
       'os lançamentos da semana, as melhores promoções nas lojas brasileiras e os jogos grátis do momento.</p>' +
     p + '<strong>Uma dica:</strong> se este e-mail caiu na aba Promoções do Gmail, arraste-o para a aba Principal. ' +
       'Assim as próximas edições chegam direto lá.</p>' +
