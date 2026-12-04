@@ -380,7 +380,15 @@ function page_(title, message) {
  *   1. enviarTeste           -> manda a edição só para você (EMAIL_TESTE ou o dono do script)
  *   2. criarRascunho         -> cria a edição como rascunho no Resend, para revisar
  *   3. dispararRascunho      -> envia o rascunho para todos os inscritos
+ *
+ * Envio automático: rode configurarEnvioAutomatico uma vez. Todo dia, entre
+ * 10h e 11h, o script confere se a edição publicada é de hoje e ainda não foi
+ * enviada. Se for, agenda o envio no Resend para as 11h em ponto.
+ * Para desligar: desligarEnvioAutomatico.
  */
+
+const ENVIO_HORA = 11;            // horário de Brasília
+const FUSO = 'America/Sao_Paulo';
 
 const EMAIL_FROM = 'Daily Quest <newsletter@dailyquest.com.br>';
 const EMAIL_REPLY_TO = 'dailyquest.newsletter@gmail.com';
@@ -410,6 +418,7 @@ function criarRascunho() {
   if (r.code >= 300) throw new Error('Erro ao criar rascunho: ' + r.code + ' ' + r.text);
   props.setProperty('ULTIMO_RASCUNHO_ID', r.json.id);
   props.setProperty('ULTIMO_RASCUNHO_NOME', 'Edição #' + ed.numero + ': ' + ed.subject);
+  props.setProperty('ULTIMO_RASCUNHO_NUMERO', String(ed.numero));
   Logger.log('Rascunho criado: "Edição #%s: %s". Revise em https://resend.com/broadcasts e depois rode dispararRascunho.',
     ed.numero, ed.subject);
 }
@@ -421,9 +430,66 @@ function dispararRascunho() {
   const nome = props.getProperty('ULTIMO_RASCUNHO_NOME');
   const r = resendApi_('post', '/broadcasts/' + id + '/send', {});
   if (r.code >= 300) throw new Error('Erro ao disparar: ' + r.code + ' ' + r.text);
+  const numero = props.getProperty('ULTIMO_RASCUNHO_NUMERO');
+  if (numero) props.setProperty('ULTIMA_EDICAO_ENVIADA', numero);
   props.deleteProperty('ULTIMO_RASCUNHO_ID');
   props.deleteProperty('ULTIMO_RASCUNHO_NOME');
+  props.deleteProperty('ULTIMO_RASCUNHO_NUMERO');
   Logger.log('Disparado para os inscritos: %s', nome);
+}
+
+/* Roda sozinho todo dia (gatilho criado por configurarEnvioAutomatico). */
+function envioAutomatico() {
+  const props = PropertiesService.getScriptProperties();
+  const segId = props.getProperty('RESEND_SEGMENT_ID');
+  if (!segId) throw new Error('Rode configurarResend antes.');
+  const hoje = Utilities.formatDate(new Date(), FUSO, 'yyyy-MM-dd');
+  const ed = lerUltimaEdicao_();
+  const enviada = Number(props.getProperty('ULTIMA_EDICAO_ENVIADA') || 0);
+
+  if (ed.data !== hoje) {
+    Logger.log('Sem edição nova hoje (%s). A última publicada é de %s. Nada enviado.', hoje, ed.data);
+    return;
+  }
+  if (Number(ed.numero) <= enviada) {
+    Logger.log('A edição #%s já foi enviada. Nada enviado.', ed.numero);
+    return;
+  }
+
+  const criar = resendApi_('post', '/broadcasts', {
+    segment_id: segId, from: EMAIL_FROM, reply_to: EMAIL_REPLY_TO,
+    subject: ed.subject, html: ed.html, name: 'Edição #' + ed.numero,
+  });
+  if (criar.code >= 300) throw new Error('Erro ao criar a edição no Resend: ' + criar.code + ' ' + criar.text);
+
+  const horario = hoje + 'T' + ('0' + ENVIO_HORA).slice(-2) + ':00:00-03:00';
+  const agora = new Date();
+  const corpo = new Date(horario) > agora ? { scheduled_at: horario } : {};
+  const enviar = resendApi_('post', '/broadcasts/' + criar.json.id + '/send', corpo);
+  if (enviar.code >= 300) throw new Error('Erro ao enviar a edição: ' + enviar.code + ' ' + enviar.text);
+
+  props.setProperty('ULTIMA_EDICAO_ENVIADA', String(ed.numero));
+  Logger.log('Edição #%s %s: %s', ed.numero,
+    corpo.scheduled_at ? 'agendada para ' + ENVIO_HORA + 'h' : 'enviada agora', ed.subject);
+}
+
+function configurarEnvioAutomatico() {
+  desligarEnvioAutomatico();
+  ScriptApp.newTrigger('envioAutomatico').timeBased()
+    .everyDays(1).atHour(ENVIO_HORA - 1).inTimezone(FUSO).create();
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('ULTIMA_EDICAO_ENVIADA')) {
+    // Marca a edição publicada agora como já enviada, para não repetir.
+    props.setProperty('ULTIMA_EDICAO_ENVIADA', String(lerUltimaEdicao_().numero));
+  }
+  Logger.log('Envio automático ligado: todo dia às %sh, se houver edição nova. Última enviada: #%s',
+    ENVIO_HORA, props.getProperty('ULTIMA_EDICAO_ENVIADA'));
+}
+
+function desligarEnvioAutomatico() {
+  ScriptApp.getProjectTriggers()
+    .filter(function (t) { return t.getHandlerFunction() === 'envioAutomatico'; })
+    .forEach(function (t) { ScriptApp.deleteTrigger(t); });
 }
 
 function lerUltimaEdicao_() {
@@ -435,8 +501,9 @@ function lerUltimaEdicao_() {
   const html = res.getContentText('UTF-8');
   const subject = (html.match(/<meta name="dq-subject" content="([^"]*)"/) || [])[1];
   const numero = (html.match(/<meta name="dq-numero" content="([^"]*)"/) || [])[1];
+  const data = (html.match(/<meta name="dq-data" content="([^"]*)"/) || [])[1];
   if (!subject) throw new Error('A página da edição não tem assunto (dq-subject).');
-  return { html: html, subject: decodeHtml_(subject), numero: numero };
+  return { html: html, subject: decodeHtml_(subject), numero: numero, data: data };
 }
 
 function decodeHtml_(s) {
