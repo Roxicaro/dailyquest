@@ -9,6 +9,8 @@ layout: default
   <div class="edition-body">
     {{ content }}
   </div>
+  {% capture whats %}{{ page.title }} {{ page.url | absolute_url }}{% endcapture %}
+  <p class="share"><a class="share-btn" href="https://wa.me/?text={{ whats | strip | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></p>
 </article>
 
 <section class="wrap-narrow">

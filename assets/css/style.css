@@ -103,6 +103,12 @@ img { max-width: 100%; }
 .edition-body li { margin: 0 0 12px; }
 .edition-body del { color: var(--muted); }
 .edition-body em { color: #d7d4cf; }
+.share { margin: 32px 0 0; }
+.share-btn {
+  display: inline-block; font-weight: 700; font-size: 15px; text-decoration: none;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 8px 18px;
+}
+.share-btn:hover { background: var(--accent); color: var(--accent-ink); }
 
 /* Páginas simples */
 .page { padding: 48px 20px 64px; }

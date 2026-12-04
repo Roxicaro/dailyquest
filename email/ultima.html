@@ -32,6 +32,8 @@ sitemap: false
 <p style="margin:0;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid #eeeeee;"><strong>Daily Quest #{{ post.numero }}</strong> · {{ post.date | date: "%-d" }} de {{ meses[mes_idx] }} de {{ post.date | date: "%Y" }}</p>
 
 {{ corpo }}
+{%- capture whats -%}{{ post.title }} {{ post.url | absolute_url }}{%- endcapture %}
+<p style="margin:0 0 20px;"><a href="https://wa.me/?text={{ whats | strip | url_encode | replace: '+', '%20' }}" style="color:#0070c9;text-decoration:underline;font-weight:bold;">Compartilhar esta edição no WhatsApp</a></p>
 
 <hr style="border:0;border-top:1px solid #eeeeee;margin:0 0 20px;" />
 <a href="{% raw %}{{{RESEND_UNSUBSCRIBE_URL}}}{% endraw %}" style="color:#0070c9;text-decoration:underline;font-weight:bold;">Cancelar inscrição</a> | <a href="{{ '/' | absolute_url }}" style="color:#0070c9;text-decoration:underline;font-weight:bold;">Indicar Newsletter</a> | <a href="{{ post.url | absolute_url }}" style="color:#0070c9;text-decoration:underline;font-weight:bold;">Ver no site</a>

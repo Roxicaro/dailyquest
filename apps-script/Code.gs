@@ -6,7 +6,7 @@
  *
  * Fluxo:
  *   1. O site envia o e-mail (POST).          -> status "pendente" + e-mail de confirmação
- *   2. O leitor clica no link de confirmação. -> status "confirmado"
+ *   2. O leitor clica no link de confirmação. -> status "confirmado" + e-mail de boas-vindas
  *   3. O leitor clica em "cancelar inscrição". -> status "descadastrado"
  *
  * Quem não confirma recebe um lembrete 2 dias depois. Se ainda assim não
@@ -146,6 +146,7 @@ function confirm_(token) {
     if (rec.status !== 'confirmado') {
       writeFields_(sh, row, { status: 'confirmado', confirmacao: new Date(), descadastro: '' });
       resendAdicionar_(rec.email);
+      enviarBoasVindas_(rec.email, token);
     }
     return true;
   } finally {
@@ -302,6 +303,72 @@ function sendConfirmation_(email, token, lembrete) {
     '</div>';
 
   MailApp.sendEmail({ to: email, subject: subject, body: body, htmlBody: htmlBody, name: CONFIG.NEWSLETTER });
+}
+
+/* ---------- Boas-vindas ----------
+ *
+ * Enviado pelo Resend logo depois da confirmação, do mesmo remetente das
+ * edições. Se der erro, a confirmação continua valendo.
+ */
+
+function enviarBoasVindas_(email, token) {
+  try {
+    if (!PropertiesService.getScriptProperties().getProperty('RESEND_API_KEY')) return;
+    const sair = ScriptApp.getService().getUrl() + '?action=unsubscribe&token=' + token;
+    const r = resendApi_('post', '/emails', {
+      from: EMAIL_FROM, to: [email], reply_to: EMAIL_REPLY_TO,
+      subject: 'Bem-vindo à ' + CONFIG.NEWSLETTER,
+      html: htmlBoasVindas_(sair),
+      text: textoBoasVindas_(sair),
+    });
+    if (r.code >= 300) throw new Error(r.code + ' ' + r.text);
+  } catch (err) {
+    Logger.log('Falha ao enviar boas-vindas para %s: %s', email, err);
+  }
+}
+
+/** Manda o e-mail de boas-vindas só para você (EMAIL_TESTE ou o dono do script). */
+function enviarBoasVindasTeste() {
+  const para = PropertiesService.getScriptProperties().getProperty('EMAIL_TESTE') ||
+    Session.getEffectiveUser().getEmail();
+  enviarBoasVindas_(para, 'teste');
+  Logger.log('Boas-vindas de teste enviado para %s.', para);
+}
+
+function textoBoasVindas_(sair) {
+  return 'Inscrição confirmada. Bem-vindo à ' + CONFIG.NEWSLETTER + '!\n\n' +
+    'Todo dia, às 11h, você recebe em 5 minutos de leitura: as principais notícias de games, ' +
+    'os lançamentos da semana, as melhores promoções nas lojas brasileiras e os jogos grátis do momento.\n\n' +
+    'Uma dica: se este e-mail caiu na aba Promoções do Gmail, arraste-o para a aba Principal. ' +
+    'Assim as próximas edições chegam direto lá.\n\n' +
+    'Enquanto a próxima edição não chega, as anteriores estão em ' + CONFIG.SITE_URL + 'edicoes/\n\n' +
+    'Até amanhã!\n\n' +
+    'Cancelar inscrição: ' + sair + '\n';
+}
+
+function htmlBoasVindas_(sair) {
+  const fonte = "font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;";
+  const link = 'color:#0070c9;text-decoration:underline;font-weight:bold;';
+  const p = '<p style="margin:0;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid #eeeeee;">';
+  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background-color:#ffffff;">' +
+    '<div style="margin:0;' + fonte + '-webkit-font-smoothing:antialiased;color:#333333;background-color:#ffffff;">' +
+    '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:38px auto 0 auto;' +
+      fonte + 'color:#333333;max-width:685px;padding:0 20px;">' +
+    '<tr><td style="padding:0;text-align:left;' + fonte + 'font-size:17px;line-height:26px;color:#333333;">' +
+    p + '<strong>Inscrição confirmada. Bem-vindo à ' + esc_(CONFIG.NEWSLETTER) + '!</strong></p>' +
+    p + 'Todo dia, às 11h, você recebe em 5 minutos de leitura: as principais notícias de games, ' +
+      'os lançamentos da semana, as melhores promoções nas lojas brasileiras e os jogos grátis do momento.</p>' +
+    p + '<strong>Uma dica:</strong> se este e-mail caiu na aba Promoções do Gmail, arraste-o para a aba Principal. ' +
+      'Assim as próximas edições chegam direto lá.</p>' +
+    p + 'Enquanto a próxima edição não chega, as anteriores estão no site: ' +
+      '<a href="' + esc_(CONFIG.SITE_URL) + 'edicoes/" style="' + link + '">ver edições</a>.</p>' +
+    '<p style="margin:0 0 20px;">Até amanhã!</p>' +
+    '<a href="' + esc_(sair) + '" style="' + link + '">Cancelar inscrição</a>' +
+    '<div style="margin:20px 0 38px;font-size:11px;line-height:16px;color:#777777;">' +
+      'Você recebe este e-mail porque confirmou sua inscrição em dailyquest.com.br.</div>' +
+    '</td></tr></table></div></body></html>';
 }
 
 /* ---------- Lembretes ----------
