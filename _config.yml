@@ -19,6 +19,10 @@ cloudflare_analytics_token: "be807d6dd09b4094863fb96ed82ca1c9"
 # Cada edição fica em /edicoes/ano/mes/dia/
 permalink: /edicoes/:year/:month/:day/
 
+# Gera /sitemap.xml para o Google encontrar todas as edições
+plugins:
+  - jekyll-sitemap
+
 markdown: kramdown
 kramdown:
   input: GFM

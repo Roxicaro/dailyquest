@@ -1,0 +1,8 @@
+---
+layout: null
+sitemap: false
+---
+User-agent: *
+Disallow: /email/
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
