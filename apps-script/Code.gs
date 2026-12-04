@@ -9,6 +9,10 @@
  *   2. O leitor clica no link de confirmação. -> status "confirmado"
  *   3. O leitor clica em "cancelar inscrição". -> status "descadastrado"
  *
+ * Quem não confirma recebe um lembrete 2 dias depois. Se ainda assim não
+ * confirmar em 5 dias, a inscrição é apagada da planilha. Para ligar, rode
+ * configurarLembretes uma vez (veja a seção "Lembretes").
+ *
  * Quem confirma também é copiado para o Resend, que envia as edições
  * (veja a seção "Resend" mais abaixo).
  */
@@ -19,6 +23,9 @@ const CONFIG = {
   NEWSLETTER: 'Daily Quest',
   // Tempo mínimo entre dois e-mails de confirmação para o mesmo endereço.
   REENVIO_MINUTOS: 10,
+  // Lembrete para quem não confirmou, e prazo final antes de apagar a inscrição.
+  LEMBRETE_DIAS: 2,
+  APAGAR_DIAS_APOS_LEMBRETE: 5,
 };
 
 const COLS = [
@@ -30,6 +37,7 @@ const COLS = [
   'descadastro',
   'origem',
   'ultimo_envio_confirmacao',
+  'lembretes',
 ];
 
 const EMAIL_RE = /^[^\s@"'<>(),;:\\]+@[^\s@"'<>(),;:\\]+\.[a-z]{2,}$/i;
@@ -76,6 +84,7 @@ function doPost(e) {
         token: token,
         descadastro: '',
         ultimo_envio_confirmacao: now,
+        lembretes: 0,
       });
     } else {
       token = newToken_();
@@ -88,6 +97,7 @@ function doPost(e) {
         descadastro: '',
         origem: safe_(String(p.origem || '').slice(0, 100)),
         ultimo_envio_confirmacao: now,
+        lembretes: 0,
       };
       sh.appendRow(COLS.map(function (c) { return values[c]; }));
     }
@@ -264,28 +274,90 @@ function resendApi_(method, path, body) {
   return { code: res.getResponseCode(), text: text, json: json };
 }
 
-function sendConfirmation_(email, token) {
+function sendConfirmation_(email, token, lembrete) {
   const base = ScriptApp.getService().getUrl();
   const link = base + '?action=confirm&token=' + token;
-  const subject = 'Confirme sua inscrição na ' + CONFIG.NEWSLETTER;
+  const subject = lembrete
+    ? 'Lembrete: confirme sua inscrição na ' + CONFIG.NEWSLETTER
+    : 'Confirme sua inscrição na ' + CONFIG.NEWSLETTER;
+  const intro = lembrete
+    ? 'Você se inscreveu na ' + CONFIG.NEWSLETTER + ' há alguns dias, mas a inscrição ainda não foi confirmada. ' +
+      'Sem a confirmação, você não recebe as edições, e o seu e-mail é apagado da lista em ' +
+      CONFIG.APAGAR_DIAS_APOS_LEMBRETE + ' dias.'
+    : 'Falta só um passo para você receber a ' + CONFIG.NEWSLETTER + ': confirme sua inscrição.';
 
   const body =
-    'Olá!\n\n' +
-    'Falta só um passo para você receber a ' + CONFIG.NEWSLETTER + ': confirme sua inscrição no link abaixo.\n\n' +
-    link + '\n\n' +
+    'Olá!\n\n' + intro + '\n\n' +
+    'Confirmar inscrição: ' + link + '\n\n' +
     'Se não foi você que se inscreveu, é só ignorar este e-mail.\n';
 
   const htmlBody =
     '<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;color:#1a1a1a;line-height:1.6">' +
       '<p style="font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:0 0 20px">' + CONFIG.NEWSLETTER + '</p>' +
       '<p>Olá!</p>' +
-      '<p>Falta só um passo para você receber a ' + CONFIG.NEWSLETTER + ': confirme sua inscrição.</p>' +
+      '<p>' + esc_(intro) + '</p>' +
       '<p style="margin:28px 0"><a href="' + link + '" style="background:#f5b301;color:#1a1400;font-weight:700;' +
         'text-decoration:none;padding:12px 22px;border-radius:8px;display:inline-block">Confirmar inscrição</a></p>' +
       '<p style="color:#666;font-size:13px">Se não foi você que se inscreveu, é só ignorar este e-mail.</p>' +
     '</div>';
 
   MailApp.sendEmail({ to: email, subject: subject, body: body, htmlBody: htmlBody, name: CONFIG.NEWSLETTER });
+}
+
+/* ---------- Lembretes ----------
+ *
+ * Rode configurarLembretes uma vez. Todo dia, por volta das 14h, o script:
+ *   - manda um lembrete para quem está pendente há LEMBRETE_DIAS dias (uma vez só);
+ *   - apaga quem continua pendente APAGAR_DIAS_APOS_LEMBRETE dias depois do lembrete.
+ * O link do lembrete é o mesmo do e-mail original.
+ */
+
+function lembrarPendentes() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const sh = getSheet_();
+    const last = sh.getLastRow();
+    if (last < 2) return;
+    const rows = sh.getRange(2, 1, last - 1, COLS.length).getValues();
+    const agora = new Date();
+    const dia = 24 * 60 * 60 * 1000;
+    let lembrados = 0, apagados = 0;
+
+    // De baixo para cima, para apagar linhas sem mudar o número das que faltam.
+    for (let i = rows.length - 1; i >= 0; i--) {
+      const rec = {};
+      COLS.forEach(function (c, j) { rec[c] = rows[i][j]; });
+      if (rec.status !== 'pendente') continue;
+      const linha = i + 2;
+      const ultimo = new Date(rec.ultimo_envio_confirmacao || rec.inscricao);
+      const dias = (agora - ultimo) / dia;
+      const jaLembrado = Number(rec.lembretes || 0) >= 1;
+
+      if (!jaLembrado && dias >= CONFIG.LEMBRETE_DIAS) {
+        if (MailApp.getRemainingDailyQuota() < 5) break; // guarda cota para novas inscrições
+        sendConfirmation_(rec.email, rec.token, true);
+        writeFields_(sh, linha, { lembretes: 1, ultimo_envio_confirmacao: agora });
+        lembrados++;
+      } else if (jaLembrado && dias >= CONFIG.APAGAR_DIAS_APOS_LEMBRETE) {
+        sh.deleteRow(linha);
+        apagados++;
+      }
+    }
+    Logger.log('Lembretes enviados: %s. Inscrições não confirmadas apagadas: %s.', lembrados, apagados);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function configurarLembretes() {
+  getSheet_(); // garante a coluna "lembretes" no cabeçalho
+  ScriptApp.getProjectTriggers()
+    .filter(function (t) { return t.getHandlerFunction() === 'lembrarPendentes'; })
+    .forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('lembrarPendentes').timeBased()
+    .everyDays(1).atHour(14).inTimezone('America/Sao_Paulo').create();
+  Logger.log('Lembretes ligados: todo dia por volta das 14h.');
 }
 
 /* ---------- Planilha ---------- */
@@ -298,6 +370,9 @@ function getSheet_() {
     sh.appendRow(COLS);
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, COLS.length).setFontWeight('bold');
+  } else if (sh.getLastColumn() < COLS.length) {
+    // Planilha antiga: acrescenta as colunas novas no cabeçalho.
+    sh.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold');
   }
   return sh;
 }
