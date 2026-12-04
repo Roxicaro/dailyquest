@@ -372,3 +372,74 @@ function page_(title, message) {
     .setTitle(title + ' | ' + CONFIG.NEWSLETTER)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
+
+/* ---------- Envio das edições ----------
+ *
+ * O site gera a versão em e-mail da edição mais recente em
+ * https://dailyquest.com.br/email/ultima.html. Para enviar:
+ *   1. enviarTeste           -> manda a edição só para você (EMAIL_TESTE ou o dono do script)
+ *   2. criarRascunho         -> cria a edição como rascunho no Resend, para revisar
+ *   3. dispararRascunho      -> envia o rascunho para todos os inscritos
+ */
+
+const EMAIL_FROM = 'Daily Quest <newsletter@dailyquest.com.br>';
+const EMAIL_REPLY_TO = 'dailyquest.newsletter@gmail.com';
+
+function enviarTeste() {
+  const ed = lerUltimaEdicao_();
+  const para = PropertiesService.getScriptProperties().getProperty('EMAIL_TESTE') ||
+    Session.getEffectiveUser().getEmail();
+  const html = ed.html.split('{{{RESEND_UNSUBSCRIBE_URL}}}').join(CONFIG.SITE_URL);
+  const r = resendApi_('post', '/emails', {
+    from: EMAIL_FROM, to: [para], reply_to: EMAIL_REPLY_TO,
+    subject: '[TESTE] ' + ed.subject, html: html,
+  });
+  if (r.code >= 300) throw new Error('Erro no envio de teste: ' + r.code + ' ' + r.text);
+  Logger.log('Teste da edição #%s enviado para %s. Assunto: %s', ed.numero, para, ed.subject);
+}
+
+function criarRascunho() {
+  const props = PropertiesService.getScriptProperties();
+  const segId = props.getProperty('RESEND_SEGMENT_ID');
+  if (!segId) throw new Error('Rode configurarResend antes.');
+  const ed = lerUltimaEdicao_();
+  const r = resendApi_('post', '/broadcasts', {
+    segment_id: segId, from: EMAIL_FROM, reply_to: EMAIL_REPLY_TO,
+    subject: ed.subject, html: ed.html, name: 'Edição #' + ed.numero,
+  });
+  if (r.code >= 300) throw new Error('Erro ao criar rascunho: ' + r.code + ' ' + r.text);
+  props.setProperty('ULTIMO_RASCUNHO_ID', r.json.id);
+  props.setProperty('ULTIMO_RASCUNHO_NOME', 'Edição #' + ed.numero + ': ' + ed.subject);
+  Logger.log('Rascunho criado: "Edição #%s: %s". Revise em https://resend.com/broadcasts e depois rode dispararRascunho.',
+    ed.numero, ed.subject);
+}
+
+function dispararRascunho() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('ULTIMO_RASCUNHO_ID');
+  if (!id) throw new Error('Nenhum rascunho pendente. Rode criarRascunho antes.');
+  const nome = props.getProperty('ULTIMO_RASCUNHO_NOME');
+  const r = resendApi_('post', '/broadcasts/' + id + '/send', {});
+  if (r.code >= 300) throw new Error('Erro ao disparar: ' + r.code + ' ' + r.text);
+  props.deleteProperty('ULTIMO_RASCUNHO_ID');
+  props.deleteProperty('ULTIMO_RASCUNHO_NOME');
+  Logger.log('Disparado para os inscritos: %s', nome);
+}
+
+function lerUltimaEdicao_() {
+  const url = CONFIG.SITE_URL + 'email/ultima.html?v=' + Date.now();
+  const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) {
+    throw new Error('Não consegui ler ' + url + ' (status ' + res.getResponseCode() + ')');
+  }
+  const html = res.getContentText('UTF-8');
+  const subject = (html.match(/<meta name="dq-subject" content="([^"]*)"/) || [])[1];
+  const numero = (html.match(/<meta name="dq-numero" content="([^"]*)"/) || [])[1];
+  if (!subject) throw new Error('A página da edição não tem assunto (dq-subject).');
+  return { html: html, subject: decodeHtml_(subject), numero: numero };
+}
+
+function decodeHtml_(s) {
+  return s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+}

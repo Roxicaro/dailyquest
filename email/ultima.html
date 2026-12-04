@@ -1,0 +1,52 @@
+---
+layout: null
+permalink: /email/ultima.html
+sitemap: false
+---
+{%- comment -%}
+  Versão em e-mail da edição mais recente. O Apps Script lê esta página
+  para enviar a newsletter pelo Resend. Estilos inline, porque muitos
+  programas de e-mail ignoram CSS separado.
+{%- endcomment -%}
+{%- assign post = site.posts.first -%}
+{%- assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," -%}
+{%- assign mes_idx = post.date | date: "%-m" | minus: 1 -%}
+{%- assign corpo = post.content | replace: '<p>', '<p style="margin:0 0 16px;">' | replace: '<h2', '<h2 style="margin:28px 0 10px;font-size:13px;line-height:1.4;letter-spacing:1px;color:#111111;font-weight:bold;"' | replace: '<ul>', '<ul style="margin:0 0 16px;padding-left:18px;">' | replace: '<li>', '<li style="margin:0 0 12px;">' | replace: '<a href', '<a style="color:#8a5f00;text-decoration:underline;" href' | replace: '<hr />', '<hr style="border:0;border-top:1px solid #e6e6e6;margin:26px 0;" />' | replace: '<del>', '<del style="color:#888888;">' -%}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="dq-subject" content="{{ post.title | escape }}">
+<meta name="dq-numero" content="{{ post.numero }}">
+<title>{{ post.title }}</title>
+</head>
+<body style="margin:0;padding:0;background:#ffffff;">
+<span style="display:none;max-height:0;overflow:hidden;opacity:0;color:#ffffff;">{{ post.description }}</span>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;">
+<tr><td align="center" style="padding:28px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
+<tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#222222;text-align:left;">
+
+<p style="margin:0 0 2px;font-size:12px;letter-spacing:2px;font-weight:bold;color:#111111;">DAILY QUEST</p>
+<p style="margin:0 0 26px;font-size:12px;color:#888888;">Edição #{{ post.numero }} · {{ post.date | date: "%-d" }} de {{ meses[mes_idx] }} de {{ post.date | date: "%Y" }}</p>
+
+{{ corpo }}
+
+<hr style="border:0;border-top:1px solid #e6e6e6;margin:26px 0;" />
+<p style="margin:0;font-size:12px;line-height:1.6;color:#888888;">
+Você recebe a Daily Quest porque se inscreveu em dailyquest.com.br.<br>
+<a href="{{ post.url | absolute_url }}" style="color:#888888;text-decoration:underline;">Ver no site</a>
+&nbsp;|&nbsp;
+<a href="{{ '/' | absolute_url }}" style="color:#888888;text-decoration:underline;">Indicar a newsletter</a>
+&nbsp;|&nbsp;
+<a href="{% raw %}{{{RESEND_UNSUBSCRIBE_URL}}}{% endraw %}" style="color:#888888;text-decoration:underline;">Cancelar inscrição</a>
+</p>
+
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
