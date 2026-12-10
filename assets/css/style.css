@@ -51,7 +51,8 @@ h1, h2, h3 { line-height: 1.2; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Pixel art */
-.px { display: block; height: 48px; width: auto; image-rendering: pixelated; }
+/* Altura em --px-h; a largura sai da proporção do desenho (o Safari não calcula sozinho) */
+.px { --px-h: 48px; display: block; height: var(--px-h); width: calc(var(--px-h) * var(--w, 1) / var(--h, 1)); flex: none; image-rendering: pixelated; }
 
 /* Botões em pílula */
 .pill {
@@ -77,9 +78,9 @@ h1, h2, h3 { line-height: 1.2; }
 /* Hero */
 .hero { text-align: center; padding: 48px 0 24px; }
 .sprites { display: flex; justify-content: center; align-items: flex-end; gap: 28px; margin-bottom: 26px; }
-.sprites .px { height: 64px; animation: bob 3s ease-in-out infinite; }
-.sprites .px-moeda { height: 40px; animation-delay: -1s; }
-.sprites .px-controle { height: 72px; animation-delay: -2s; }
+.sprites .px { --px-h: 64px; animation: bob 3s ease-in-out infinite; }
+.sprites .px-moeda { --px-h: 40px; animation-delay: -1s; }
+.sprites .px-controle { --px-h: 72px; animation-delay: -2s; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @media (prefers-reduced-motion: reduce) { .sprites .px { animation: none; } }
 .tag {
@@ -96,7 +97,7 @@ h1, h2, h3 { line-height: 1.2; }
   background: var(--surface-2); border: 3px solid var(--line); border-radius: 36px;
   padding: 36px 28px; margin: 8px 0 56px; text-align: center;
 }
-.signup-box .px { height: 56px; margin: 0 auto 18px; }
+.signup-box .px { --px-h: 56px; margin: 0 auto 18px; }
 .signup-title { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 5vw, 44px); line-height: 1.05; margin: 0 0 12px; }
 .signup-sub { margin: 0 auto 24px; color: var(--muted); font-size: 17px; max-width: 32em; }
 .hero .signup-box { max-width: 540px; margin: 0 auto; background: transparent; border: 0; padding: 0; }
@@ -212,9 +213,9 @@ h1, h2, h3 { line-height: 1.2; }
   .hero { padding-top: 24px; }
   .hero-lead { font-size: 18px; }
   .sprites { gap: 20px; }
-  .sprites .px { height: 52px; }
-  .sprites .px-moeda { height: 32px; }
-  .sprites .px-controle { height: 58px; }
+  .sprites .px { --px-h: 52px; }
+  .sprites .px-moeda { --px-h: 32px; }
+  .sprites .px-controle { --px-h: 58px; }
   .signup-form { flex-direction: column; }
   .features { grid-template-columns: 1fr; }
   .sample { transform: none; border-radius: 28px; padding: 22px; }
