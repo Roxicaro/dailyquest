@@ -10,11 +10,13 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="{{ '/assets/img/og-image.png' | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0e1014">
+  <meta name="theme-color" content="#15130f">
   <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="icon" href="{{ '/assets/img/favicon-192.png' | relative_url }}" type="image/png" sizes="192x192">
   <link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/bowlby-one.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/dm-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
@@ -23,7 +25,7 @@
       <a class="logo" href="{{ '/' | relative_url }}"><svg class="logo-mark" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="1" y="0" width="6" height="1"/><rect x="1" y="7" width="6" height="1"/><rect x="0" y="1" width="1" height="6"/><rect x="7" y="1" width="1" height="6"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/></g></svg>Daily Quest</a>
       <nav class="nav">
         <a href="{{ '/edicoes/' | relative_url }}">Edições</a>
-        <a class="nav-cta" href="{{ '/#inscrever' | relative_url }}">Inscrever-se</a>
+        <a class="pill pill-light" href="{{ '/#inscrever' | relative_url }}">Inscrever-se</a>
       </nav>
     </div>
   </header>

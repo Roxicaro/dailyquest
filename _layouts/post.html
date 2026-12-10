@@ -4,13 +4,13 @@ layout: default
 {% assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," %}
 {% assign mes_idx = page.date | date: "%-m" | minus: 1 %}
 <article class="edition wrap-narrow">
-  <p class="edition-meta">Edição #{{ page.numero }} · {{ page.date | date: "%-d" }} de {{ meses[mes_idx] }} de {{ page.date | date: "%Y" }}</p>
+  <p class="edition-meta"><b>Edição #{{ page.numero }}</b> · {{ page.date | date: "%-d" }} de {{ meses[mes_idx] }} de {{ page.date | date: "%Y" }}</p>
   <h1 class="edition-title">{{ page.title }}</h1>
   <div class="edition-body">
     {{ content }}
   </div>
   {% capture whats %}{{ page.title }} {{ page.url | absolute_url }}{% endcapture %}
-  <p class="share"><a class="share-btn" href="https://wa.me/?text={{ whats | strip | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></p>
+  <p class="share"><a class="pill pill-ghost" href="https://wa.me/?text={{ whats | strip | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></p>
 </article>
 
 <section class="wrap-narrow">

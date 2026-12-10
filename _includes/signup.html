@@ -1,4 +1,5 @@
-<div class="signup-box" id="inscrever">
+<div class="signup-box"{% unless include.sem_ancora %} id="inscrever"{% endunless %}>
+  {% include px/moeda.svg %}
   <h2 class="signup-title">{{ include.titulo | default: "Inscreva-se de graça" }}</h2>
   <p class="signup-sub">Notícias, lançamentos e promoções de games. Leitura de 5 minutos, direto no seu e-mail.</p>
   <form class="signup-form" novalidate>

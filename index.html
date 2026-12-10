@@ -1,33 +1,57 @@
 ---
 layout: default
 ---
-{% assign meses = "jan,fev,mar,abr,mai,jun,jul,ago,set,out,nov,dez" | split: "," %}
+{% assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," %}
 <section class="hero">
   <div class="wrap">
-    <p class="hero-kicker">Newsletter gratuita de games</p>
-    <h1>Tudo o que importa em games, em 5 minutos.</h1>
-    <p class="hero-lead">Notícias, lançamentos, promoções e jogos grátis da semana. Escrito em português, direto no seu e-mail, sem enrolação.</p>
+    <div class="sprites">
+      {% include px/bau.svg %}
+      {% include px/moeda.svg %}
+      {% include px/controle.svg %}
+    </div>
+    <p class="tag">Newsletter gratuita de games</p>
+    <h1>Tudo o que importa em games, <span class="hl">em 5 minutos.</span></h1>
+    <p class="hero-lead">Notícias, lançamentos, promoções e jogos grátis. Em português, no seu e-mail, todo dia às 11h.</p>
     {% include signup.html id="hero" %}
+
+    {% assign ultima = site.posts.first %}
+    {% if ultima %}
+    {% assign mes_idx = ultima.date | date: "%-m" | minus: 1 %}
+    <a class="sample" href="{{ ultima.url | relative_url }}">
+      <div class="sample-head"><span><b>Daily Quest #{{ ultima.numero }}</b> · {{ ultima.date | date: "%-d" }} de {{ meses[mes_idx] }}</span><span>5 min de leitura</span></div>
+      <span class="chip">Última edição</span>
+      <h2>{{ ultima.title }}</h2>
+      <p>{{ ultima.description }}</p>
+      <span class="read">Ler a edição completa →</span>
+    </a>
+    {% endif %}
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <h2 class="section-title">Em cada edição</h2>
+    <div class="section-head">
+      <h2>Em cada edição</h2>
+      <p>As mesmas seções, todo dia, na mesma ordem.</p>
+    </div>
     <div class="features">
       <div class="feature">
-        <h3>Notícias essenciais</h3>
+        {% include px/pergaminho.svg %}
+        <h3>Notícias</h3>
         <p>O destaque do dia e as principais notícias resumidas, com link para a fonte.</p>
       </div>
       <div class="feature">
+        {% include px/calendario.svg %}
         <h3>Lançamentos</h3>
         <p>O que chega aos consoles e ao PC na semana, com datas e plataformas.</p>
       </div>
       <div class="feature">
-        <h3>Promoções em reais</h3>
-        <p>Os melhores descontos nas lojas oficiais, com preço antigo e novo.</p>
+        {% include px/bau.svg %}
+        <h3>Promoções</h3>
+        <p>Descontos nas lojas oficiais, em reais, com preço antigo e novo.</p>
       </div>
       <div class="feature">
+        {% include px/presente.svg %}
         <h3>Jogos grátis</h3>
         <p>Epic, PS Plus, Game Pass e outros: o que resgatar e até quando.</p>
       </div>
@@ -37,18 +61,26 @@ layout: default
 
 <section class="section">
   <div class="wrap">
-    <h2 class="section-title">Últimas edições</h2>
+    <div class="section-head">
+      <h2>Últimas edições</h2>
+      <p>Todas ficam publicadas aqui no site.</p>
+    </div>
     <ul class="edition-list">
-      {% for post in site.posts limit: 5 %}
+      {% for post in site.posts limit: 4 %}
       {% assign mes_idx = post.date | date: "%-m" | minus: 1 %}
       <li>
         <a href="{{ post.url | relative_url }}">
-          <span class="el-date">#{{ post.numero }} · {{ post.date | date: "%-d" }} {{ meses[mes_idx] }} {{ post.date | date: "%Y" }}</span>
-          <span class="el-title">{{ post.title }}</span>
+          <span class="el-num">#{{ post.numero }}</span>
+          <span><span class="el-date">{{ post.date | date: "%-d" }} de {{ meses[mes_idx] }}</span>
+          <span class="el-title">{{ post.title }}</span></span>
         </a>
       </li>
       {% endfor %}
     </ul>
-    <a class="more" href="{{ '/edicoes/' | relative_url }}">Ver todas as edições</a>
+    <div class="more-wrap"><a class="pill pill-ghost" href="{{ '/edicoes/' | relative_url }}">Ver todas as edições</a></div>
   </div>
+</section>
+
+<section class="wrap home-cta">
+  {% include signup.html id="fim" sem_ancora="1" titulo="Receba a próxima edição às 11h" %}
 </section>
