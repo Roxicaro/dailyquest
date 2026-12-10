@@ -8,6 +8,9 @@
  *   1. O site envia o e-mail (POST).          -> status "pendente" + e-mail de confirmação
  *   2. O leitor clica no link de confirmação. -> status "confirmado" + e-mail de boas-vindas
  *   3. O leitor clica em "cancelar inscrição". -> status "descadastrado"
+ *      (pelo link do e-mail de boas-vindas, na hora; pelo link "Cancelar
+ *      inscrição" das edições, que é do Resend, a planilha é atualizada
+ *      todo dia às 14h por sincronizarDescadastros)
  *
  * Quem não confirma recebe um lembrete 2 dias depois. Se ainda assim não
  * confirmar em 5 dias, a inscrição é apagada da planilha. Para ligar, rode
@@ -75,7 +78,9 @@ function doPost(e) {
 
     if (row) {
       const rec = readRow_(sh, row);
-      if (rec.status === 'confirmado') return text_('ok');
+      // Confirmado na planilha e ativo no Resend: nada a fazer. Se saiu pelo
+      // link do Resend e ainda não foi sincronizado, segue como nova inscrição.
+      if (rec.status === 'confirmado' && !resendDescadastrado_(email)) return text_('ok');
       const last = rec.ultimo_envio_confirmacao ? new Date(rec.ultimo_envio_confirmacao) : null;
       if (last && now - last < CONFIG.REENVIO_MINUTOS * 60 * 1000) return text_('ok');
       token = newToken_();
@@ -145,7 +150,7 @@ function confirm_(token) {
     const rec = readRow_(sh, row);
     if (rec.status !== 'confirmado') {
       writeFields_(sh, row, { status: 'confirmado', confirmacao: new Date(), descadastro: '' });
-      resendAdicionar_(rec.email);
+      resendAdicionar_(rec.email, true); // a pessoa confirmou agora: pode reativar
       enviarBoasVindas_(rec.email, token);
     }
     return true;
@@ -205,6 +210,7 @@ function configurarResend() {
 
 /** Envia ao Resend todos os inscritos confirmados da planilha. Pode rodar mais de uma vez. */
 function sincronizarConfirmados() {
+  sincronizarDescadastros(); // primeiro traz quem saiu pelo Resend, para não reativar ninguém
   const sh = getSheet_();
   const last = sh.getLastRow();
   if (last < 2) return Logger.log('Nenhum inscrito ainda.');
@@ -222,8 +228,12 @@ function sincronizarConfirmados() {
   Logger.log('Sincronização concluída: %s ok, %s falhas.', ok, falhas);
 }
 
-/** Adiciona (ou reativa) o contato no Resend e no segmento. Retorna true se deu certo. */
-function resendAdicionar_(email) {
+/**
+ * Adiciona o contato no Resend e no segmento. Retorna true se deu certo.
+ * Só reativa quem se descadastrou no Resend quando reativar = true, ou seja,
+ * quando a pessoa acabou de confirmar a inscrição de novo.
+ */
+function resendAdicionar_(email, reativar) {
   const segId = PropertiesService.getScriptProperties().getProperty('RESEND_SEGMENT_ID');
   if (!segId) return false; // Resend ainda não configurado
   try {
@@ -233,6 +243,10 @@ function resendAdicionar_(email) {
       const r = resendApi_('post', '/contacts', { email: email, unsubscribed: false, segments: [{ id: segId }] });
       if (r.code >= 300) throw new Error(r.code + ' ' + r.text);
     } else if (atual.code === 200) {
+      if (atual.json && atual.json.unsubscribed === true && !reativar) {
+        Logger.log('%s se descadastrou no Resend. Não foi reativado.', email);
+        return true;
+      }
       const u = resendApi_('patch', path, { unsubscribed: false });
       if (u.code >= 300) throw new Error(u.code + ' ' + u.text);
       resendApi_('post', path + '/segments/' + segId); // se já estiver no segmento, tudo bem
@@ -256,6 +270,66 @@ function resendDescadastrar_(email) {
   } catch (err) {
     Logger.log('Falha ao descadastrar %s no Resend: %s', email, err);
     return false;
+  }
+}
+
+/** true se o contato existe no Resend e está descadastrado. Na dúvida, false. */
+function resendDescadastrado_(email) {
+  if (!PropertiesService.getScriptProperties().getProperty('RESEND_API_KEY')) return false;
+  try {
+    const r = resendApi_('get', '/contacts/' + encodeURIComponent(email));
+    return r.code === 200 && !!r.json && r.json.unsubscribed === true;
+  } catch (err) {
+    Logger.log('Falha ao consultar %s no Resend: %s', email, err);
+    return false;
+  }
+}
+
+/**
+ * Traz para a planilha quem cancelou a inscrição pelo link do Resend.
+ * Quem está "confirmado" na planilha e "unsubscribed" no Resend passa a
+ * "descadastrado", com a data de hoje na coluna descadastro.
+ * Roda sozinha todo dia junto com os lembretes (14h). Pode rodar à mão.
+ */
+function sincronizarDescadastros() {
+  if (!PropertiesService.getScriptProperties().getProperty('RESEND_API_KEY')) return;
+
+  // 1. Lista todos os contatos do Resend, 100 por página.
+  const sairam = {};
+  let after = '';
+  for (let pagina = 0; pagina < 200; pagina++) {
+    const r = resendApi_('get', '/contacts?limit=100' + (after ? '&after=' + encodeURIComponent(after) : ''));
+    if (r.code !== 200 || !r.json) throw new Error('Erro ao listar contatos do Resend: ' + r.code + ' ' + r.text);
+    const lista = r.json.data || [];
+    lista.forEach(function (c) {
+      if (c.unsubscribed === true && c.email) sairam[String(c.email).toLowerCase()] = true;
+    });
+    if (!r.json.has_more || !lista.length) break;
+    after = lista[lista.length - 1].id;
+  }
+
+  // 2. Atualiza a planilha.
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const sh = getSheet_();
+    const last = sh.getLastRow();
+    if (last < 2) return;
+    const rows = sh.getRange(2, 1, last - 1, COLS.length).getValues();
+    const iEmail = COLS.indexOf('email');
+    const iStatus = COLS.indexOf('status');
+    const agora = new Date();
+    const atualizados = [];
+    rows.forEach(function (r, i) {
+      const email = String(r[iEmail] || '').toLowerCase();
+      if (r[iStatus] === 'confirmado' && sairam[email]) {
+        writeFields_(sh, i + 2, { status: 'descadastrado', descadastro: agora });
+        atualizados.push(email);
+      }
+    });
+    Logger.log('Descadastros vindos do Resend: %s. %s', atualizados.length, atualizados.join(', '));
+  } finally {
+    lock.releaseLock();
   }
 }
 
@@ -380,6 +454,11 @@ function htmlBoasVindas_(sair) {
  */
 
 function lembrarPendentes() {
+  try {
+    sincronizarDescadastros();
+  } catch (err) {
+    Logger.log('Não deu para sincronizar os descadastros do Resend: %s', err);
+  }
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
