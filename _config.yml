@@ -13,6 +13,9 @@ url: "https://dailyquest.com.br"
 # Enquanto estiver vazio, o formulário mostra "inscrições abrem em breve".
 signup_endpoint: "https://script.google.com/macros/s/AKfycbxnOVfJKtkAj_JO19MCpI_am-1mwX_9HoBu6V9cD8HwGQSOQ_hjqBfNwOOv2nMjXAUX/exec"
 
+# Tag de parceiro da Amazon, usada nos links da página /achados/
+amazon_tag: "dailyquest0b-20"
+
 # Contagem de visitas sem cookies (Cloudflare Web Analytics). Deixe vazio para desligar.
 cloudflare_analytics_token: "be807d6dd09b4094863fb96ed82ca1c9"
 
