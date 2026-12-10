@@ -177,6 +177,8 @@ h1, h2, h3 { line-height: 1.2; }
 .edition { padding: 32px 20px 16px; }
 .edition-meta { display: inline-block; font-size: 14px; font-weight: 600; color: var(--muted); border: 2px solid var(--line); border-radius: 9999px; padding: 5px 14px; margin: 0 0 18px; }
 .edition-meta b { color: var(--accent); }
+.edition-byline { margin: -20px 0 32px; color: var(--muted); font-size: 15px; }
+.edition-byline a { color: var(--text); font-weight: 700; }
 .edition-title { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 6vw, 52px); line-height: 1.05; margin: 0 0 32px; }
 .edition-body h2 { font-family: var(--display); font-weight: 400; font-size: 23px; line-height: 1.15; color: var(--accent); margin: 8px 0 14px; }
 .edition-body hr { border: 0; border-top: 2px dashed #4a4134; margin: 36px 0; }

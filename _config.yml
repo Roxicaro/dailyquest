@@ -2,6 +2,10 @@
 title: Daily Quest
 description: As principais notícias de games, lançamentos e promoções em 5 minutos de leitura.
 lang: pt-BR
+# Editor responsável (aparece nas edições e na página Sobre)
+editor: Icaro Alves Zanesco
+author:
+  name: Icaro Alves Zanesco
 timezone: America/Sao_Paulo
 
 # Enquanto o site estiver em seuusuario.github.io/dailyquest, deixe baseurl como "/dailyquest".
@@ -25,6 +29,11 @@ permalink: /edicoes/:year/:month/:day/
 # Gera /sitemap.xml para o Google encontrar todas as edições
 plugins:
   - jekyll-sitemap
+  - jekyll-feed
+
+# Feed RSS das edições em /feed.xml
+feed:
+  path: feed.xml
 
 markdown: kramdown
 kramdown:

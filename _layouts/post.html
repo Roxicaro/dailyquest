@@ -6,12 +6,29 @@ layout: default
 <article class="edition wrap-narrow">
   <p class="edition-meta"><b>Edição #{{ page.numero }}</b> · {{ page.date | date: "%-d" }} de {{ meses[mes_idx] }} de {{ page.date | date: "%Y" }}</p>
   <h1 class="edition-title">{{ page.title }}</h1>
+  <p class="edition-byline">Por <a href="{{ '/sobre/' | relative_url }}">{{ site.editor }}</a></p>
   <div class="edition-body">
     {{ content }}
   </div>
   {% capture whats %}{{ page.title }} {{ page.url | absolute_url }}{% endcapture %}
   <p class="share"><a class="pill pill-ghost" href="https://wa.me/?text={{ whats | strip | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></p>
 </article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": "{{ page.url | absolute_url }}",
+  "image": ["{{ '/assets/img/og-image.png' | absolute_url }}"],
+  "author": [{ "@type": "Person", "name": {{ site.editor | jsonify }}, "url": "{{ '/sobre/' | absolute_url }}" }],
+  "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }}, "url": "{{ '/' | absolute_url }}", "logo": { "@type": "ImageObject", "url": "{{ '/assets/img/avatar-512.png' | absolute_url }}" } }
+}
+</script>
 
 <section class="wrap-narrow">
   {% include signup.html titulo="Receba a próxima edição no seu e-mail" %}
