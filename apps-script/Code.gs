@@ -13,8 +13,9 @@
  *      todo dia às 14h por sincronizarDescadastros)
  *
  * Quem não confirma recebe um lembrete 2 dias depois. Se ainda assim não
- * confirmar em 5 dias, a inscrição é apagada da planilha. Para ligar, rode
- * configurarLembretes uma vez (veja a seção "Lembretes").
+ * confirmar em 5 dias, a inscrição é apagada da planilha. Quem cancela a
+ * inscrição é apagado da planilha e do Resend 30 dias depois (LGPD). Para
+ * ligar, rode configurarLembretes uma vez (veja a seção "Lembretes").
  *
  * Quem confirma também é copiado para o Resend, que envia as edições
  * (veja a seção "Resend" mais abaixo).
@@ -29,6 +30,8 @@ const CONFIG = {
   // Lembrete para quem não confirmou, e prazo final antes de apagar a inscrição.
   LEMBRETE_DIAS: 2,
   APAGAR_DIAS_APOS_LEMBRETE: 5,
+  // Dias que o registro de quem cancelou a inscrição fica guardado antes de ser apagado.
+  APAGAR_DESCADASTRADOS_DIAS: 30,
 };
 
 const COLS = [
@@ -273,6 +276,19 @@ function resendDescadastrar_(email) {
   }
 }
 
+/** Apaga o contato do Resend. Retorna true se deu certo ou se ele já não existia. */
+function resendApagar_(email) {
+  if (!PropertiesService.getScriptProperties().getProperty('RESEND_API_KEY')) return true;
+  try {
+    const r = resendApi_('delete', '/contacts/' + encodeURIComponent(email));
+    if (r.code >= 300 && r.code !== 404) throw new Error(r.code + ' ' + r.text);
+    return true;
+  } catch (err) {
+    Logger.log('Falha ao apagar %s do Resend: %s', email, err);
+    return false;
+  }
+}
+
 /** true se o contato existe no Resend e está descadastrado. Na dúvida, false. */
 function resendDescadastrado_(email) {
   if (!PropertiesService.getScriptProperties().getProperty('RESEND_API_KEY')) return false;
@@ -449,7 +465,9 @@ function htmlBoasVindas_(sair) {
  *
  * Rode configurarLembretes uma vez. Todo dia, por volta das 14h, o script:
  *   - manda um lembrete para quem está pendente há LEMBRETE_DIAS dias (uma vez só);
- *   - apaga quem continua pendente APAGAR_DIAS_APOS_LEMBRETE dias depois do lembrete.
+ *   - apaga quem continua pendente APAGAR_DIAS_APOS_LEMBRETE dias depois do lembrete;
+ *   - apaga da planilha e do Resend quem cancelou a inscrição há
+ *     APAGAR_DESCADASTRADOS_DIAS dias (LGPD: o dado não é guardado sem motivo).
  * O link do lembrete é o mesmo do e-mail original.
  */
 
@@ -468,14 +486,28 @@ function lembrarPendentes() {
     const rows = sh.getRange(2, 1, last - 1, COLS.length).getValues();
     const agora = new Date();
     const dia = 24 * 60 * 60 * 1000;
-    let lembrados = 0, apagados = 0;
+    let lembrados = 0, apagados = 0, saidas = 0;
 
     // De baixo para cima, para apagar linhas sem mudar o número das que faltam.
     for (let i = rows.length - 1; i >= 0; i--) {
       const rec = {};
       COLS.forEach(function (c, j) { rec[c] = rows[i][j]; });
-      if (rec.status !== 'pendente') continue;
       const linha = i + 2;
+
+      if (rec.status === 'descadastrado') {
+        // Sem data registrada: começa a contar hoje.
+        if (!rec.descadastro) { writeFields_(sh, linha, { descadastro: agora }); continue; }
+        if ((agora - new Date(rec.descadastro)) / dia < CONFIG.APAGAR_DESCADASTRADOS_DIAS) continue;
+        // Só apaga a linha se conseguiu apagar no Resend; se falhar, tenta de novo amanhã.
+        if (resendApagar_(rec.email)) {
+          sh.deleteRow(linha);
+          saidas++;
+        }
+        Utilities.sleep(600); // limite de 2 chamadas por segundo do Resend
+        continue;
+      }
+
+      if (rec.status !== 'pendente') continue;
       const ultimo = new Date(rec.ultimo_envio_confirmacao || rec.inscricao);
       const dias = (agora - ultimo) / dia;
       const jaLembrado = Number(rec.lembretes || 0) >= 1;
@@ -490,7 +522,8 @@ function lembrarPendentes() {
         apagados++;
       }
     }
-    Logger.log('Lembretes enviados: %s. Inscrições não confirmadas apagadas: %s.', lembrados, apagados);
+    Logger.log('Lembretes enviados: %s. Inscrições não confirmadas apagadas: %s. Descadastrados apagados após %s dias: %s.',
+      lembrados, apagados, CONFIG.APAGAR_DESCADASTRADOS_DIAS, saidas);
   } finally {
     lock.releaseLock();
   }

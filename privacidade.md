@@ -29,7 +29,7 @@ Para guardar a lista de inscritos e entregar os e-mails, usamos serviços de ter
 
 Inscrições que não forem confirmadas pelo link enviado por e-mail são apagadas em cerca de uma semana, depois de um único lembrete.
 
-Você pode **cancelar a inscrição a qualquer momento** pelo link presente no final de cada e-mail. Também pode pedir a correção ou a exclusão dos seus dados respondendo qualquer edição.
+Você pode **cancelar a inscrição a qualquer momento** pelo link presente no final de cada e-mail. Depois do cancelamento, você para de receber as edições na hora, e o seu e-mail é **apagado da lista em até 30 dias**. Esse prazo serve apenas para registrar que o pedido foi atendido. Também pode pedir a correção ou a exclusão dos seus dados respondendo qualquer edição.
 
 ## Contato
 
