@@ -1,0 +1,57 @@
+# Itens da página /achados/.
+# Regras do Programa de Associados da Amazon:
+#   - nada de preço escrito à mão (só a Amazon mostra o preço);
+#   - oferta com prazo precisa sair quando acabar: use "ate" com a data entre aspas,
+#     e o item some na primeira atualização do site depois dessa data.
+#
+# Cada item usa "asin" (produto específico) ou "busca" (resultado de busca na Amazon,
+# bom para cartões com vários valores). A tag de parceiro é colocada sozinha.
+# "conferido" é a data em que o link foi testado pela última vez.
+
+atualizado: "2026-12-10"
+
+grupos:
+  - nome: Cartões e assinaturas
+    itens:
+      - nome: Gift Card PlayStation Store
+        busca: Gift Card Digital Playstation Store
+        texto: Crédito na carteira da PSN para jogos, DLCs e PS Plus. Vem como código digital, então chega por e-mail em minutos. Serve de presente para quem tem PS4 ou PS5.
+        conferido: "2026-12-10"
+      - nome: Cartão-presente Xbox
+        busca: Cartão-presente do Xbox Código Digital
+        texto: Crédito em reais na conta Microsoft, vale no Xbox Series X|S e no PC. Dá para usar em jogos ou para pagar o Game Pass.
+        conferido: "2026-12-10"
+      - nome: Xbox Game Pass
+        busca: Xbox Game Pass código digital
+        texto: Assinatura com centenas de jogos no console e no PC, incluindo os lançamentos da Microsoft no dia da estreia. Confira na página se o código é válido no Brasil.
+        conferido: "2026-12-10"
+      - nome: Nintendo Cash (eShop)
+        busca: Gift Card Digital Nintendo Cash
+        texto: Crédito em reais na eShop, para Switch e Switch 2. Também paga o Nintendo Switch Online.
+        conferido: "2026-12-10"
+      - nome: Gift Card Roblox
+        busca: Gift Card Digital Roblox Código Digital
+        texto: Robux para gastar dentro do jogo. Costuma ser o pedido número um de quem tem criança gamer em casa.
+        conferido: "2026-12-10"
+
+  - nome: Controles
+    itens:
+      - nome: DualSense Midnight Black
+        asin: B0CQKKHT5J
+        texto: O controle do PS5 na versão preta, com resposta tátil e gatilhos adaptáveis. Também funciona no PC.
+        conferido: "2026-12-10"
+      - nome: Pro Controller do Nintendo Switch 2
+        asin: B0F6CY514C
+        texto: O controle oficial do Switch 2, com dois botões traseiros configuráveis e saída para fone. Para quem joga muito no modo TV.
+        conferido: "2026-12-10"
+
+  - nome: Armazenamento
+    itens:
+      - nome: microSD Express Samsung 256 GB para Switch 2
+        asin: B0F3VTCZK8
+        texto: O Switch 2 só aceita cartões microSD Express, e os 256 GB internos acabam rápido. Este é vendido e entregue pela Amazon.
+        conferido: "2026-12-10"
+      - nome: microSD Express SanDisk 256 GB
+        asin: B0DFQGVLYF
+        texto: A alternativa da SanDisk, também compatível com o Switch 2, com leitura de até 880 MB/s.
+        conferido: "2026-12-10"

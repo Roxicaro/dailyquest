@@ -1,0 +1,39 @@
+---
+layout: default
+title: Achados na Amazon
+description: Cartões-presente, assinaturas e acessórios de games escolhidos pela Daily Quest, com links para a Amazon.
+---
+{% assign hoje = site.time | date: "%Y-%m-%d" %}
+{% assign tag = site.amazon_tag %}
+<section class="page wrap-narrow achados">
+  <h1>Achados na Amazon</h1>
+  <p class="achados-lead">Cartões-presente, assinaturas e acessórios que valem a pena, escolhidos pela Daily Quest. Os preços mudam o tempo todo, então eles ficam na página da Amazon.</p>
+  <p class="achados-aviso">Links de parceiro: como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas. Você não paga nada a mais por isso.</p>
+
+  {% for grupo in site.data.achados.grupos %}
+  <h2>{{ grupo.nome }}</h2>
+  <ul class="achados-lista">
+    {% for item in grupo.itens %}
+    {% if item.ate and item.ate < hoje %}{% continue %}{% endif %}
+    {% if item.asin %}
+      {% capture link %}https://www.amazon.com.br/dp/{{ item.asin }}?tag={{ tag }}{% endcapture %}
+    {% else %}
+      {% capture link %}https://www.amazon.com.br/s?k={{ item.busca | url_encode }}&tag={{ tag }}{% endcapture %}
+    {% endif %}
+    <li class="achado">
+      <div>
+        <h3>{{ item.nome }}</h3>
+        <p>{{ item.texto }}</p>
+      </div>
+      <a class="pill pill-light" href="{{ link }}" rel="sponsored nofollow noopener" target="_blank">{% if item.asin %}Ver na Amazon{% else %}Ver opções{% endif %}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+
+  <p class="achados-data">Lista conferida em {{ site.data.achados.atualizado | date: "%d/%m/%Y" }}.</p>
+</section>
+
+<section class="wrap-narrow">
+  {% include signup.html id="achados" %}
+</section>
