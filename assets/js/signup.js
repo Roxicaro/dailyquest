@@ -15,6 +15,17 @@
     "icloud.con": "icloud.com", "iclod.com": "icloud.com"
   };
 
+  // Origem da visita (?ref=reddit-nintendo, ou utm_source). Fica guardada só
+  // durante a visita, para valer mesmo se a pessoa navegar antes de se inscrever.
+  var ref = "";
+  try {
+    var params = new URLSearchParams(location.search);
+    ref = (params.get("ref") || params.get("utm_source") || "")
+      .toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+    if (ref) sessionStorage.setItem("dq_ref", ref);
+    else ref = sessionStorage.getItem("dq_ref") || "";
+  } catch (err) { /* armazenamento bloqueado: segue sem origem */ }
+
   function sugestao(email) {
     var partes = email.split("@");
     var certo = dominios[(partes[1] || "").toLowerCase()];
@@ -56,7 +67,7 @@
       button.disabled = true;
       show("Enviando...", "");
 
-      var body = new URLSearchParams({ email: email, origem: location.pathname });
+      var body = new URLSearchParams({ email: email, origem: (ref ? ref + " " : "") + location.pathname });
       fetch(endpoint, { method: "POST", mode: "no-cors", body: body })
         .then(function () {
           form.reset();
