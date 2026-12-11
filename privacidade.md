@@ -11,7 +11,7 @@ A Daily Quest leva a sua privacidade a sério. Esta página explica, de forma si
 
 ## Quais dados coletamos
 
-Apenas o seu **endereço de e-mail**, informado por você ao se inscrever, e a data da inscrição. Os e-mails podem registrar se a mensagem foi aberta e quais links foram clicados, de forma agregada, para sabermos quais conteúdos interessam mais aos leitores.
+Apenas o seu **endereço de e-mail**, informado por você ao se inscrever, a data da inscrição e de onde você chegou ao formulário (a página do site e, quando houver, a indicação de origem do link, como "reddit"). Os e-mails podem registrar se a mensagem foi aberta e quais links foram clicados, de forma agregada, para sabermos quais conteúdos interessam mais aos leitores.
 
 ## Contagem de visitas no site
 
