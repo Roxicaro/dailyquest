@@ -427,12 +427,12 @@ function enviarBoasVindasTeste() {
 
 function textoBoasVindas_(sair) {
   return 'Inscrição confirmada. Bem-vindo à ' + CONFIG.NEWSLETTER + '!\n\n' +
-    'Todo dia, por volta das 11h, você recebe em 5 minutos de leitura: as principais notícias de games, ' +
+    'De segunda a sexta, por volta das 11h, você recebe em 5 minutos de leitura: as principais notícias de games, ' +
     'os lançamentos da semana, as melhores promoções nas lojas brasileiras e os jogos grátis do momento.\n\n' +
     'Uma dica: se este e-mail caiu na aba Promoções do Gmail, arraste-o para a aba Principal. ' +
     'Assim as próximas edições chegam direto lá.\n\n' +
     'Enquanto a próxima edição não chega, as anteriores estão em ' + CONFIG.SITE_URL + 'edicoes/\n\n' +
-    'Até amanhã!\n\n' +
+    'Até a próxima edição!\n\n' +
     'Cancelar inscrição: ' + sair + '\n';
 }
 
@@ -448,13 +448,13 @@ function htmlBoasVindas_(sair) {
       fonte + 'color:#333333;max-width:685px;padding:0 20px;">' +
     '<tr><td style="padding:0;text-align:left;' + fonte + 'font-size:17px;line-height:26px;color:#333333;">' +
     p + '<strong>Inscrição confirmada. Bem-vindo à ' + esc_(CONFIG.NEWSLETTER) + '!</strong></p>' +
-    p + 'Todo dia, por volta das 11h, você recebe em 5 minutos de leitura: as principais notícias de games, ' +
+    p + 'De segunda a sexta, por volta das 11h, você recebe em 5 minutos de leitura: as principais notícias de games, ' +
       'os lançamentos da semana, as melhores promoções nas lojas brasileiras e os jogos grátis do momento.</p>' +
     p + '<strong>Uma dica:</strong> se este e-mail caiu na aba Promoções do Gmail, arraste-o para a aba Principal. ' +
       'Assim as próximas edições chegam direto lá.</p>' +
     p + 'Enquanto a próxima edição não chega, as anteriores estão no site: ' +
       '<a href="' + esc_(CONFIG.SITE_URL) + 'edicoes/" style="' + link + '">ver edições</a>.</p>' +
-    '<p style="margin:0 0 20px;">Até amanhã!</p>' +
+    '<p style="margin:0 0 20px;">Até a próxima edição!</p>' +
     '<a href="' + esc_(sair) + '" style="' + link + '">Cancelar inscrição</a>' +
     '<div style="margin:20px 0 38px;font-size:11px;line-height:16px;color:#777777;">' +
       'Você recebe este e-mail porque confirmou sua inscrição em dailyquest.com.br.</div>' +
