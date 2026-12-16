@@ -1,17 +1,31 @@
 ---
 layout: default
-title: Achados na Amazon
-description: Cartões-presente, assinaturas e acessórios de games escolhidos pela Daily Quest, com links para a Amazon.
+title: Achados
+description: Cursos de criação de jogos, cartões-presente, assinaturas e acessórios de games escolhidos pela Daily Quest.
 ---
 {% assign hoje = site.time | date: "%Y-%m-%d" %}
 {% assign tag = site.amazon_tag %}
 <section class="page wrap-narrow achados">
-  <h1>Achados na Amazon</h1>
-  <p class="achados-lead">Cartões-presente, assinaturas e acessórios que valem a pena, escolhidos pela Daily Quest. Os preços mudam o tempo todo, então eles ficam na página da Amazon.</p>
+  <h1>Achados</h1>
+  <p class="achados-lead">Cursos, cartões-presente, assinaturas e acessórios que valem a pena, escolhidos pela Daily Quest.</p>
+
+  <h2>Para quem quer criar jogos</h2>
+  <div class="achado achado-destaque">
+    {% include px/computador.svg %}
+    <div>
+      <h3>Cursos de desenvolvimento de jogos na Alura</h3>
+      <p>Carreira de desenvolvimento de jogos com Unity, do primeiro projeto a um metroidvania 2D, mais cursos de programação, dados e IA. Tudo online e em português.</p>
+    </div>
+    <a class="pill" href="https://click.linksynergy.com/fs-bin/click?id=Ct%2agJbafTxM&amp;offerid=2165809.3&amp;type=3&amp;subid=0" rel="sponsored nofollow noopener" target="_blank">Ver cursos</a>
+  </div>
+  <p class="achados-aviso achados-aviso-curto">Link de parceiro: a Daily Quest recebe uma comissão se você se matricular por ele.</p>
+
+  <h2 class="achados-loja">Na Amazon</h2>
+  <p class="achados-lead">Os preços mudam o tempo todo, então eles ficam na página da Amazon.</p>
   <p class="achados-aviso">Links de parceiro: como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas. Você não paga nada a mais por isso.</p>
 
   {% for grupo in site.data.achados.grupos %}
-  <h2>{{ grupo.nome }}</h2>
+  <h3 class="achados-grupo">{{ grupo.nome }}</h3>
   <ul class="achados-lista">
     {% for item in grupo.itens %}
     {% if item.ate and item.ate < hoje %}{% continue %}{% endif %}

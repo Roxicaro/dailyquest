@@ -209,6 +209,12 @@ h1, h2, h3 { line-height: 1.2; }
 .achado h3 { margin: 0 0 4px; font-size: 18px; }
 .achado p { margin: 0; color: var(--muted); font-size: 15px; }
 .achado .pill { flex: none; white-space: nowrap; }
+.achado-destaque { background: var(--surface-2); border-color: var(--accent); padding: 24px 26px; }
+.achado-destaque .px { --px-h: 64px; }
+.achado-destaque > div { flex: 1; }
+.achado-destaque h3 { font-size: 20px; }
+.achados-aviso-curto { margin-top: 10px; }
+.achados-grupo { font-size: 17px; color: var(--line); margin: 26px 0 12px; }
 .achados-data { color: var(--muted); font-size: 14px; margin: 32px 0 0; }
 
 @media (max-width: 860px) {
