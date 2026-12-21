@@ -11,6 +11,28 @@ layout: default
   </div>
   {% capture whats %}{{ page.title }} {{ page.url | absolute_url }}{% endcapture %}
   <p class="share"><a class="pill pill-ghost" href="https://wa.me/?text={{ whats | strip | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></p>
+  <nav class="edition-nav" aria-label="Navegação entre edições">
+    {% if page.previous %}<a class="pill pill-ghost" href="{{ page.previous.url | relative_url }}">← Edição anterior</a>{% endif %}
+    {% if page.next %}<a class="pill pill-ghost" href="{{ page.next.url | relative_url }}">Próxima edição →</a>{% endif %}
+  </nav>
+  {% assign recentes = site.posts | where_exp: "p", "p.url != page.url" | slice: 0, 6 %}
+  {% if recentes.size > 0 %}
+  <section class="edition-recent" aria-labelledby="recentes-titulo">
+    <h2 id="recentes-titulo">Edições recentes</h2>
+    <ul class="edition-list single">
+      {% for post in recentes %}
+      {% assign mes_idx = post.date | date: "%-m" | minus: 1 %}
+      <li>
+        <a href="{{ post.url | relative_url }}">
+          <span class="el-num">#{{ post.numero }}</span>
+          <span><span class="el-date">{{ post.date | date: "%-d" }} de {{ meses[mes_idx] }} de {{ post.date | date: "%Y" }}</span>
+          <span class="el-title">{{ post.title }}</span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 </article>
 
 <section class="wrap-narrow">
