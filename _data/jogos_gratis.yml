@@ -1,0 +1,68 @@
+# Itens da página /jogos-gratis/. A rotina diária atualiza este arquivo junto com a edição.
+#
+# Campos de cada item:
+#   nome, loja, plataformas, link: obrigatórios
+#   texto: opcional, uma frase curta
+#   ate: prazo, "AAAA-MM-DD HH:MM" (horário de Brasília) ou "AAAA-MM-DD" (vale até o fim do dia).
+#        O item some sozinho quando o prazo acaba. Sem prazo conhecido, não coloque o campo.
+#   de: início, no mesmo formato. O item só aparece a partir desse momento.
+#   botao: opcional, "Resgatar", "Ver jogos" ou "Detalhes" (padrão)
+# Datas sempre entre aspas. Um grupo sem nenhum item visível some da página.
+
+atualizado: "2026-12-22"
+
+grupos:
+  - nome: Para resgatar e guardar
+    itens:
+      - nome: Dungeon Clawler
+        loja: Epic Games Store
+        plataformas: PC
+        de: "2026-12-22 13:00"
+        ate: "2026-12-23 13:00"
+        link: https://store.epicgames.com/pt-BR/free-games
+        botao: Resgatar
+      - nome: Jogo misterioso da Epic
+        loja: Epic Games Store
+        plataformas: PC
+        texto: A Epic só revela o nome na hora da troca.
+        de: "2026-12-23 13:00"
+        ate: "2026-12-24 13:00"
+        link: https://store.epicgames.com/pt-BR/free-games
+        botao: Resgatar
+      - nome: Pacote Godzilla de Dave the Diver
+        loja: PlayStation Store
+        plataformas: PS4 e PS5
+        texto: Conteúdo extra. Quem resgatar no prazo continua com ele.
+        ate: "2026-12-31"
+        link: https://store.playstation.com/pt-br/product/UP8236-PPSA19115_00-0215443120330132
+        botao: Resgatar
+
+  - nome: Por tempo limitado
+    itens: []
+
+  - nome: Com assinatura
+    itens:
+      - nome: "Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 e Amnesia: The Bunker"
+        loja: PS Plus
+        plataformas: PlayStation
+        texto: Jogos de dezembro para todos os planos da PS Plus.
+        ate: "2027-01-04"
+        link: https://blog.br.playstation.com/2026/11/25/jogos-mensais-playstation-plus-de-dezembro-tony-hawks-pro-skater-34-dragon-ball-xenoverse-2-amnesia-the-bunker/
+        botao: Ver jogos
+
+  - nome: Grátis sem prazo
+    itens:
+      - nome: Path of Exile 2
+        loja: Jogo completo
+        plataformas: PC, PS5 e Xbox Series X|S
+        texto: RPG de ação, com os Atos 5 e 6 da versão 1.0.
+        link: https://store.steampowered.com/app/2694490/
+      - nome: "Ace Combat 8: Wings of Theve"
+        loja: Demo
+        plataformas: PS5, Xbox Series X|S e Steam
+        texto: Vai até a missão 4, e o progresso passa para o jogo completo.
+        link: https://gamingroute.com/ace-combat-8-demo/
+      - nome: Stranger Than Heaven
+        loja: Demo
+        plataformas: PS5 e Xbox Series X|S
+        link: https://simulationdaily.com/news/today-in-gaming-news-december-17-2026
