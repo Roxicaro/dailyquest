@@ -16,6 +16,10 @@ signup_endpoint: "https://script.google.com/macros/s/AKfycbxnOVfJKtkAj_JO19MCpI_
 # Tag de parceiro da Amazon, usada nos links da página /achados/
 amazon_tag: "dailyquest0b-20"
 
+# Começo do link de parceiro da Nuuvem (Rakuten); o endereço da loja entra codificado no fim.
+# u1=promocoes identifica, nos relatórios da Rakuten, os cliques que vieram da página /promocoes/.
+nuuvem_parceiro: "https://click.linksynergy.com/deeplink?id=Ct%2agJbafTxM&mid=46796&u1=promocoes&murl="
+
 # Contagem de visitas sem cookies (Cloudflare Web Analytics). Deixe vazio para desligar.
 cloudflare_analytics_token: "be807d6dd09b4094863fb96ed82ca1c9"
 
@@ -35,3 +39,4 @@ exclude:
   - README.md
   - .gitignore
   - apps-script/
+  - scripts/
