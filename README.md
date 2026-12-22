@@ -10,6 +10,7 @@ Site da newsletter Daily Quest, publicado com GitHub Pages (Jekyll). O GitHub mo
 | `_posts/` | As edições, uma por arquivo |
 | `index.html` | Página inicial com o formulário de inscrição |
 | `edicoes/index.html` | Lista de todas as edições |
+| `jogos-gratis/index.html` | Página de jogos grátis; os itens ficam em `_data/jogos_gratis.yml` e somem sozinhos quando o prazo acaba |
 | `privacidade.md` | Política de privacidade (LGPD) |
 | `_layouts/`, `_includes/` | Modelos das páginas |
 | `assets/css/style.css` | Visual do site |

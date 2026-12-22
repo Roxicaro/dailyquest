@@ -62,6 +62,8 @@ h1, h2, h3 { line-height: 1.2; }
 }
 .pill-light { background: var(--line); color: var(--accent-ink); }
 .pill-light:hover { background: #fff; border-color: #fff; color: var(--accent-ink); }
+.pill-gold { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pill-gold:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-ink); }
 .pill-ghost { background: transparent; color: var(--line); }
 .pill-ghost:hover { background: var(--line); color: var(--accent-ink); }
 
@@ -72,7 +74,7 @@ h1, h2, h3 { line-height: 1.2; }
 .logo-mark { width: 30px; height: 30px; color: var(--accent); flex: none; }
 .nav { display: flex; align-items: center; gap: 22px; font-size: 16px; }
 .nav a { color: var(--muted); text-decoration: none; }
-.nav a:hover { color: var(--text); }
+.nav a:hover, .nav a[aria-current] { color: var(--text); }
 .nav .pill { color: var(--accent-ink); }
 
 /* Hero */
@@ -220,11 +222,31 @@ h1, h2, h3 { line-height: 1.2; }
 .achados-grupo { font-size: 17px; color: var(--line); margin: 26px 0 12px; }
 .achados-data { color: var(--muted); font-size: 14px; margin: 32px 0 0; }
 
+/* ---------- Jogos grátis ---------- */
+.gratis-topo { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.gratis-topo .px { --px-h: 72px; }
+.page.gratis h1 { margin-bottom: 12px; }
+.gratis .achado > div { flex: 1; min-width: 0; }
+.gratis [hidden] { display: none; }
+.achado .gratis-meta { font-size: 14px; margin: 0 0 4px; }
+.gratis-meta b { color: var(--text); }
+.achado .gratis-prazo { color: var(--text); font-weight: 600; margin-top: 8px; }
+.gratis-prazo::first-letter { text-transform: uppercase; }
+.achado .gratis-prazo.acaba-logo { color: var(--accent); }
+.gratis-vazio { color: var(--muted); margin: 32px 0 0; }
+.nowrap { white-space: nowrap; }
+
 @media (max-width: 860px) {
   .features { grid-template-columns: repeat(2, 1fr); }
   .edition-list { grid-template-columns: 1fr; }
 }
+@media (max-width: 680px) {
+  .nav { gap: 16px; }
+  .nav .nav-gratis { display: none; }
+}
 @media (max-width: 560px) {
+  .gratis-topo .px { --px-h: 52px; }
+  .gratis .achado > div, .gratis .achado .pill { width: 100%; }
   body { font-size: 16px; }
   .nav { gap: 14px; }
   .nav a:not(.pill):not(.nav-achados) { display: none; }
