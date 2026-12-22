@@ -187,6 +187,9 @@ h1, h2, h3 { line-height: 1.2; }
 .edition-body em { color: #e3d9c7; }
 .edition-body strong { color: #fff8ea; }
 .share { margin: 32px 0 0; }
+.edition-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 32px 0 0; }
+.edition-recent { margin: 48px 0 0; }
+.edition-recent h2 { font-size: 20px; margin: 0 0 16px; }
 
 /* Páginas simples */
 .page { padding: 32px 20px 64px; }
