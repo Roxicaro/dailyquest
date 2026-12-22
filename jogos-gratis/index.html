@@ -15,7 +15,7 @@ description: Jogos grátis para PC, PlayStation, Xbox e Switch agora, com o praz
 
   {% comment %}
   Os vencidos saem na montagem do site; os que vencem (ou começam) depois dela
-  são tratados no navegador por assets/js/jogos-gratis.js.
+  são tratados no navegador por assets/js/prazos.js.
   {% endcomment %}
   {% assign total = 0 %}
   {% for grupo in site.data.jogos_gratis.grupos %}
@@ -30,24 +30,24 @@ description: Jogos grátis para PC, PlayStation, Xbox e Switch agora, com o praz
     {% assign futuro = false %}
     {% if de and de > agora %}{% assign futuro = true %}{% else %}{% assign visiveis = visiveis | plus: 1 %}{% endif %}
     {% assign botao = item.botao | default: "Detalhes" %}
-    <li class="achado"{% if de %} data-de="{{ de | replace: ' ', 'T' }}:00-03:00"{% endif %}{% if ate %} data-ate="{{ ate | replace: ' ', 'T' }}:00-03:00"{% endif %}{% if futuro %} hidden{% endif %}>
+    <li class="achado" data-item{% if de %} data-de="{{ de | replace: ' ', 'T' }}:00-03:00"{% endif %}{% if ate %} data-ate="{{ ate | replace: ' ', 'T' }}:00-03:00"{% endif %}{% if futuro %} hidden{% endif %}>
       <div>
         <p class="gratis-meta"><b>{{ item.loja }}</b> · {{ item.plataformas }}</p>
         <h3>{{ item.nome }}</h3>
         {% if item.texto %}<p>{{ item.texto }}</p>{% endif %}
-        {% if ate %}<p class="gratis-prazo"><span class="gratis-logo" hidden>Acaba logo: </span>até {{ ate | date: "%-d/%-m" }}{% if item.ate.size > 10 %}, às {{ ate | date: "%-H" }}h{{ ate | date: "%M" | replace: "00", "" }}{% endif %}</p>{% endif %}
+        {% if ate %}<p class="gratis-prazo" data-prazo><span data-acaba-logo hidden>Acaba logo: </span>até {{ ate | date: "%-d/%-m" }}{% if item.ate.size > 10 %}, às {{ ate | date: "%-H" }}h{{ ate | date: "%M" | replace: "00", "" }}{% endif %}</p>{% endif %}
       </div>
       <a class="pill {% if botao == 'Resgatar' %}pill-gold{% elsif botao == 'Ver jogos' %}pill-light{% else %}pill-ghost{% endif %}" href="{{ item.link }}" rel="noopener" target="_blank" aria-label="{{ botao }}: {{ item.nome | escape }}">{{ botao }}</a>
     </li>
     {% endfor %}
   {% endcapture %}
   {% assign total = total | plus: visiveis %}
-  <div class="gratis-grupo"{% if visiveis == 0 %} hidden{% endif %}>
+  <div data-grupo{% if visiveis == 0 %} hidden{% endif %}>
     <h2>{{ grupo.nome }}</h2>
     <ul class="achados-lista">{{ itens }}</ul>
   </div>
   {% endfor %}
-  <p class="gratis-vazio"{% if total > 0 %} hidden{% endif %}>Nenhum jogo grátis na lista agora. Ela é atualizada de segunda a sexta.</p>
+  <p class="gratis-vazio" data-vazio{% if total > 0 %} hidden{% endif %}>Nenhum jogo grátis na lista agora. Ela é atualizada de segunda a sexta.</p>
 
   <p class="achados-data">Lista conferida em {{ site.data.jogos_gratis.atualizado | date: "%d/%m/%Y" }}. Horários de Brasília.</p>
 </section>
@@ -55,4 +55,4 @@ description: Jogos grátis para PC, PlayStation, Xbox e Switch agora, com o praz
 <section class="wrap-narrow">
   {% include signup.html id="gratis" titulo="Jogos grátis no seu <span class='nowrap'>e-mail</span>" %}
 </section>
-<script src="{{ '/assets/js/jogos-gratis.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/prazos.js' | relative_url }}" defer></script>

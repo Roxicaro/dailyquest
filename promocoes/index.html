@@ -1,0 +1,67 @@
+---
+layout: default
+title: Jogos em promoção
+description: Jogos em promoção para PC, PlayStation, Xbox e Switch, com preço em reais, desconto e prazo de cada oferta. Lista conferida de segunda a sexta.
+---
+{% assign agora = site.time | date: "%Y-%m-%d %H:%M" %}
+{% assign nuuvem = site.data.nuuvem %}
+{% assign catalogo = "https://www.nuuvem.com/br-pt/catalog/price/promo/sort/bestselling/sort-mode/desc" | url_encode | prepend: site.nuuvem_parceiro %}
+{% assign total = 0 %}
+<section class="page wrap promocoes">
+  <div class="gratis-topo">
+    <div>
+      <h1>Jogos em promoção</h1>
+      <p class="achados-lead">Ofertas de PC e consoles em lojas oficiais, com preço em reais. Quando o prazo acaba, o jogo sai da lista.</p>
+    </div>
+    {% include px/moeda.svg %}
+  </div>
+
+  <h2 class="promo-loja">No PC, pela Nuuvem</h2>
+  <p class="achados-aviso">Loja brasileira que vende chaves para ativar na Steam e em outras plataformas. Os links são de parceiro: a Daily Quest recebe uma comissão pelas compras, sem custo a mais para você.</p>
+
+  {% for grupo in nuuvem.grupos %}
+  {% assign visiveis = 0 %}
+  {% capture itens %}
+    {% for item in grupo.itens %}
+    {% assign fim = item.ate %}
+    {% if fim.size == 10 %}{% assign fim = fim | append: " 23:59" %}{% endif %}
+    {% if fim <= agora %}{% continue %}{% endif %}
+    {% assign visiveis = visiveis | plus: 1 %}
+    {% assign link = item.url | url_encode | prepend: site.nuuvem_parceiro %}
+    {% capture etiqueta %}PC · chave {{ item.chave }}{% endcapture %}
+    {% include promo.html item=item etiqueta=etiqueta link=link botao="Ver na Nuuvem" parceiro=true %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign total = total | plus: visiveis %}
+  <div data-grupo{% if visiveis == 0 %} hidden{% endif %}>
+    <h3 class="promo-grupo">{{ grupo.nome }}</h3>
+    <ul class="promo-lista">{{ itens }}</ul>
+  </div>
+  {% endfor %}
+  <p class="more-wrap"><a class="pill pill-gold" href="{{ catalogo | escape }}" rel="sponsored nofollow noopener" target="_blank">Ver todas as promoções da Nuuvem</a></p>
+
+  {% assign visiveis = 0 %}
+  {% capture itens %}
+    {% for item in site.data.promocoes_consoles.itens %}
+    {% assign fim = item.ate %}
+    {% if fim.size == 10 %}{% assign fim = fim | append: " 23:59" %}{% endif %}
+    {% if fim <= agora %}{% continue %}{% endif %}
+    {% assign visiveis = visiveis | plus: 1 %}
+    {% include promo.html item=item etiqueta=item.plataforma link=item.link botao="Ver oferta" %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign total = total | plus: visiveis %}
+  <div data-grupo{% if visiveis == 0 %} hidden{% endif %}>
+    <h2 class="promo-loja">Nos consoles</h2>
+    <p class="achados-lead">Escolhidas nas edições da Daily Quest, com preços das lojas oficiais do Brasil.</p>
+    <ul class="promo-lista">{{ itens }}</ul>
+  </div>
+  <p class="gratis-vazio" data-vazio{% if total > 0 %} hidden{% endif %}>Nenhuma promoção na lista agora. Ela é atualizada de segunda a sexta.</p>
+
+  <p class="achados-data">Preços da Nuuvem conferidos em {{ nuuvem.atualizado | date: "%d/%m/%Y, às %Hh%M" }}; consoles, em {{ site.data.promocoes_consoles.atualizado | date: "%d/%m/%Y" }}. Horários de Brasília. O preço pode mudar antes do prazo: vale o que aparecer na loja.</p>
+</section>
+
+<section class="wrap-narrow">
+  {% include signup.html id="promocoes" titulo="Promoções no seu <span class='nowrap'>e-mail</span>" %}
+</section>
+<script src="{{ '/assets/js/prazos.js' | relative_url }}" defer></script>

@@ -1,0 +1,78 @@
+# Promoções de console da página /promocoes/. Vêm das edições; a rotina diária atualiza.
+#
+# Campos: nome, plataforma, link, preco, desconto e ate são obrigatórios; antes e nota, opcionais.
+#   preco e antes: só o número, com vírgula ("74,97")
+#   ate: "AAAA-MM-DD" (vale até o fim do dia) ou "AAAA-MM-DD HH:MM", horário de Brasília.
+#        O item some sozinho depois disso. Sem data de término, não entra aqui.
+
+atualizado: "2026-12-22"
+
+itens:
+  - nome: "Red Dead Redemption 2"
+    plataforma: "PS4"
+    link: "https://www.dekudeals.com/items/red-dead-redemption-2?country=br"
+    antes: "299,90"
+    preco: "74,97"
+    desconto: 75
+    ate: "2027-01-09"
+  - nome: "Stellar Blade"
+    plataforma: "PS5"
+    link: "https://www.dekudeals.com/items/stellar-blade?country=br"
+    antes: "349,90"
+    preco: "146,95"
+    desconto: 58
+    ate: "2027-01-09"
+    nota: "Menor preço da história"
+  - nome: "Kingdom Come: Deliverance II"
+    plataforma: "Xbox"
+    link: "https://www.xbox.com/pt-BR/games/store/kingdom-come-deliverance-ii/9n4w31hsmvvd"
+    antes: "350,00"
+    preco: "122,50"
+    desconto: 65
+    ate: "2027-01-07"
+  - nome: "Hollow Knight: Silksong"
+    plataforma: "Switch e Switch 2"
+    link: "https://www.dekudeals.com/items/hollow-knight-silksong?country=br"
+    antes: "59,99"
+    preco: "44,99"
+    desconto: 25
+    ate: "2027-01-04"
+    nota: "Menor preço da história"
+  - nome: "Hogwarts Legacy"
+    plataforma: "Switch"
+    link: "https://www.dekudeals.com/items/hogwarts-legacy?country=br"
+    antes: "299,90"
+    preco: "29,99"
+    desconto: 90
+    ate: "2026-12-31"
+  - nome: "South of Midnight Weaver's Edition"
+    plataforma: "Switch 2"
+    link: "https://www.dekudeals.com/items/south-of-midnight-premium-edition?country=br"
+    antes: "199,00"
+    preco: "139,30"
+    desconto: 30
+    ate: "2027-01-05"
+  - nome: "Sword of the Sea"
+    plataforma: "Switch 2"
+    link: "https://www.dekudeals.com/items/sword-of-the-sea?country=br"
+    antes: "124,99"
+    preco: "82,99"
+    desconto: 34
+    ate: "2027-01-04"
+    nota: "Menor preço da história"
+  - nome: "Tales of Berseria Remastered"
+    plataforma: "Switch"
+    link: "https://www.dekudeals.com/items/tales-of-berseria-remastered?country=br"
+    antes: "229,90"
+    preco: "137,94"
+    desconto: 40
+    ate: "2026-12-28"
+    nota: "Menor preço da história"
+  - nome: "Trails in the Sky 2nd Chapter"
+    plataforma: "Switch"
+    link: "https://www.dekudeals.com/items/trails-in-the-sky-2nd-chapter?country=br"
+    antes: "299,90"
+    preco: "239,92"
+    desconto: 20
+    ate: "2027-01-09"
+    nota: "Menor preço da história"
