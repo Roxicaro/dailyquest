@@ -9,7 +9,7 @@
 #   botao: opcional, "Resgatar", "Ver jogos" ou "Detalhes" (padrão)
 # Datas sempre entre aspas. Um grupo sem nenhum item visível some da página.
 
-atualizado: "2026-12-22"
+atualizado: "2026-12-23"
 
 grupos:
   - nome: Para resgatar e guardar

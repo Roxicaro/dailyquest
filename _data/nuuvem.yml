@@ -1,6 +1,6 @@
 # Gerado por scripts/nuuvem.py. Não edite à mão: a rotina diária refaz este arquivo.
 # O link de parceiro é montado na página, a partir de nuuvem_parceiro em _config.yml.
-atualizado: "2026-12-22 17:19"
+atualizado: "2026-12-23 07:11"
 grupos:
   - nome: "Mais vendidos com desconto"
     itens:
@@ -60,6 +60,13 @@ grupos:
         preco: "22,40"
         desconto: 91
         ate: "2027-01-04 14:30"
+      - nome: "Marvel's Spider-Man Remastered"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/marvels-spider-man-remastered"
+        antes: "249,90"
+        preco: "89,90"
+        desconto: 64
+        ate: "2027-01-04 13:30"
       - nome: "007 First Light: Deluxe Edition"
         chave: "Steam"
         url: "https://www.nuuvem.com/br-pt/item/007-first-light-deluxe-edition"
@@ -74,13 +81,15 @@ grupos:
         preco: "67,49"
         desconto: 55
         ate: "2027-01-08"
-      - nome: "Marvel's Spider-Man Remastered"
+      - nome: "Final Fantasy VII Remake Intergrade"
         chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/marvels-spider-man-remastered"
-        antes: "249,90"
-        preco: "89,90"
-        desconto: 64
-        ate: "2027-01-04 13:30"
+        url: "https://www.nuuvem.com/br-pt/item/final-fantasy-vii-remake-intergrade"
+        antes: "174,90"
+        preco: "29,99"
+        desconto: 82
+        ate: "2027-01-08"
+  - nome: "Por até R$ 30"
+    itens:
       - nome: "Control Ultimate Edition"
         chave: "Steam"
         url: "https://www.nuuvem.com/br-pt/item/control-ultimate-edition"
@@ -88,14 +97,12 @@ grupos:
         preco: "9,98"
         desconto: 90
         ate: "2027-01-08"
-  - nome: "Por até R$ 30"
-    itens:
-      - nome: "Final Fantasy VII Remake Intergrade"
+      - nome: "Silent Hill Homecoming"
         chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/final-fantasy-vii-remake-intergrade"
-        antes: "174,90"
-        preco: "29,99"
-        desconto: 82
+        url: "https://www.nuuvem.com/br-pt/item/silent-hill-homecoming"
+        antes: "34,99"
+        preco: "6,99"
+        desconto: 80
         ate: "2027-01-08"
       - nome: "Batman Arkham Collection"
         chave: "Steam"
@@ -125,19 +132,12 @@ grupos:
         preco: "27,90"
         desconto: 83
         ate: "2027-01-08"
-      - nome: "Silent Hill Homecoming"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/silent-hill-homecoming"
-        antes: "34,99"
-        preco: "6,99"
-        desconto: 80
-        ate: "2027-01-08"
-      - nome: "Assassin's Creed Valhalla"
+      - nome: "Far Cry 4"
         chave: "Ubisoft Connect"
-        url: "https://www.nuuvem.com/br-pt/item/assassins-creed-valhalla"
-        antes: "199,99"
-        preco: "18,90"
-        desconto: 90
+        url: "https://www.nuuvem.com/br-pt/item/far-cry-4"
+        antes: "89,99"
+        preco: "17,99"
+        desconto: 80
         ate: "2027-01-08"
       - nome: "Remnant II - Ultimate Edition"
         chave: "Steam"
@@ -146,10 +146,10 @@ grupos:
         preco: "27,99"
         desconto: 90
         ate: "2027-01-08"
-      - nome: "Capote"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/capote"
-        antes: "19,99"
-        preco: "13,79"
-        desconto: 31
+      - nome: "Far Cry 3"
+        chave: "Ubisoft Connect"
+        url: "https://www.nuuvem.com/br-pt/item/far-cry-3"
+        antes: "59,99"
+        preco: "11,99"
+        desconto: 80
         ate: "2027-01-08"
