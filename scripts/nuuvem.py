@@ -15,12 +15,13 @@ import unicodedata
 CATALOGO = "https://www.nuuvem.com/br-pt/catalog/price/promo/sort/bestselling/sort-mode/desc"
 DESTINO = "_data/nuuvem.yml"
 PAGINAS = 4
-MAIS_VENDIDOS = 12
+MAIS_VENDIDOS = 13      # um vira o destaque; os outros 12 fecham as linhas de 3
 BARATOS = 9
 TETO_BARATO = 3000      # centavos
 DESCONTO_MINIMO = 25    # %
 MAX_POR_SERIE = 2
 BRASILIA = datetime.timezone(datetime.timedelta(hours=-3))
+CAPA = "https://assets.nuuvem.com/image/upload/"
 ROMANOS = re.compile(r"^[IVX]+$")
 MINUSCULAS = {"OF", "THE", "AND", "DE", "DO", "DA", "E"}
 
@@ -77,6 +78,11 @@ def ler(pagina, agora):
             url = produto["url"]
         except (KeyError, TypeError, ValueError):
             continue
+        capa = str(produto.get("image_url") or "")
+        if re.match(re.escape(CAPA) + r"v1/[\w./-]+$", capa):
+            capa = capa.replace("/upload/v1/", "/upload/t_banner_big/v1/")  # versão pequena, de 460x215
+        else:
+            capa = ""
         calculado = 100 - 100 * preco["v"] / base["v"]
         if fim <= agora or desconto < DESCONTO_MINIMO or abs(calculado - desconto) > 1.5:
             continue
@@ -86,6 +92,7 @@ def ler(pagina, agora):
             "nome": limpar_nome(produto["name"]),
             "chave": extra.get("item_category3", "").replace("(Ativação Direta)", "").replace(" - Minecraft", "").strip(),
             "url": url,
+            "imagem": capa,
             "antes": reais(base["v"]),
             "preco": reais(preco["v"]),
             "centavos": preco["v"],
@@ -129,8 +136,9 @@ def main():
         linhas += [f"  - nome: {s(nome)}", "    itens:"]
         for j in itens:
             linhas.append(f"      - nome: {s(j['nome'])}")
-            for campo in ("chave", "url", "antes", "preco", "desconto", "ate"):
-                linhas.append(f"        {campo}: {s(j[campo])}")
+            for campo in ("chave", "url", "imagem", "antes", "preco", "desconto", "ate"):
+                if j[campo] != "":
+                    linhas.append(f"        {campo}: {s(j[campo])}")
     with open(DESTINO, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(linhas) + "\n")
     for nome, itens in grupos:

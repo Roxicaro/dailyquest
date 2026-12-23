@@ -1,6 +1,7 @@
 # Promoções de console da página /promocoes/. Vêm das edições; a rotina diária atualiza.
 #
 # Campos: nome, plataforma, link, preco, desconto e ate são obrigatórios; antes e nota, opcionais.
+#   imagem: capa, preenchida por `python scripts/capas.py`. Sem ela, a página mostra um desenho.
 #   preco e antes: só o número, com vírgula ("74,97")
 #   ate: "AAAA-MM-DD" (vale até o fim do dia) ou "AAAA-MM-DD HH:MM", horário de Brasília.
 #        O item some sozinho depois disso. Sem data de término, não entra aqui.
@@ -9,6 +10,7 @@ atualizado: "2026-12-23"
 
 itens:
   - nome: "Red Dead Redemption 2"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961"
     plataforma: "PS4"
     link: "https://www.dekudeals.com/items/red-dead-redemption-2?country=br"
     antes: "299,90"
@@ -16,6 +18,7 @@ itens:
     desconto: 75
     ate: "2027-01-09"
   - nome: "Stellar Blade"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3489700/header.jpg?t=1776466244"
     plataforma: "PS5"
     link: "https://www.dekudeals.com/items/stellar-blade?country=br"
     antes: "349,90"
@@ -24,6 +27,7 @@ itens:
     ate: "2027-01-09"
     nota: "Menor preço da história"
   - nome: "Kingdom Come: Deliverance II"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1771300/3b3bcdecd51d41df8efbddb97fa87034238ba99f/header.jpg?t=1797938913"
     plataforma: "Xbox"
     link: "https://www.xbox.com/pt-BR/games/store/kingdom-come-deliverance-ii/9n4w31hsmvvd"
     antes: "350,00"
@@ -31,6 +35,7 @@ itens:
     desconto: 65
     ate: "2027-01-07"
   - nome: "Hollow Knight: Silksong"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/825cc71ed73a41c2c172be2ed8c4d970838a4720/header.jpg?t=1797001238"
     plataforma: "Switch e Switch 2"
     link: "https://www.dekudeals.com/items/hollow-knight-silksong?country=br"
     antes: "59,99"
@@ -39,6 +44,7 @@ itens:
     ate: "2027-01-04"
     nota: "Menor preço da história"
   - nome: "Hogwarts Legacy"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/be2971b1023bccb04f993887d70ef4d2060262cf/header.jpg?t=1790708992"
     plataforma: "Switch"
     link: "https://www.dekudeals.com/items/hogwarts-legacy?country=br"
     antes: "299,90"
@@ -46,6 +52,7 @@ itens:
     desconto: 90
     ate: "2026-12-31"
   - nome: "South of Midnight Weaver's Edition"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1934570/56f64e713504dd2558077d038eb7470c8689a559/header.jpg?t=1791208700"
     plataforma: "Switch 2"
     link: "https://www.dekudeals.com/items/south-of-midnight-premium-edition?country=br"
     antes: "199,00"
@@ -53,6 +60,7 @@ itens:
     desconto: 30
     ate: "2027-01-05"
   - nome: "Sword of the Sea"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2453160/0970ad83a138f75b1e48e41780ff2eb5f1d21379/header.jpg?t=1793291257"
     plataforma: "Switch 2"
     link: "https://www.dekudeals.com/items/sword-of-the-sea?country=br"
     antes: "124,99"
@@ -61,6 +69,7 @@ itens:
     ate: "2027-01-04"
     nota: "Menor preço da história"
   - nome: "Tales of Berseria Remastered"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2331020/687ea9888c0c0dac268c88ab97d60038518cded8/header.jpg?t=1773200891"
     plataforma: "Switch"
     link: "https://www.dekudeals.com/items/tales-of-berseria-remastered?country=br"
     antes: "229,90"
@@ -69,6 +78,7 @@ itens:
     ate: "2026-12-28"
     nota: "Menor preço da história"
   - nome: "Trails in the Sky 2nd Chapter"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4225980/4d0a1769f70fbdd8d1d84d0ce06c21bb5c2d0790/header.jpg?t=1790979567"
     plataforma: "Switch"
     link: "https://www.dekudeals.com/items/trails-in-the-sky-2nd-chapter?country=br"
     antes: "299,90"
