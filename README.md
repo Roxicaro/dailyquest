@@ -12,6 +12,7 @@ Site da newsletter Daily Quest, publicado com GitHub Pages (Jekyll). O GitHub mo
 | `edicoes/index.html` | Lista de todas as edições |
 | `jogos-gratis/index.html` | Página de jogos grátis; os itens ficam em `_data/jogos_gratis.yml` e somem sozinhos quando o prazo acaba |
 | `promocoes/index.html` | Página de promoções. PC: `_data/nuuvem.yml`, gerado por `python scripts/nuuvem.py`; consoles: `_data/promocoes_consoles.yml` |
+| `scripts/capas.py` | Preenche as capas que faltam nos jogos grátis e nas promoções de console, com a imagem da Steam |
 | `privacidade.md` | Política de privacidade (LGPD) |
 | `_layouts/`, `_includes/` | Modelos das páginas |
 | `assets/css/style.css` | Visual do site |

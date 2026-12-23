@@ -7,19 +7,27 @@ description: Jogos em promoção para PC, PlayStation, Xbox e Switch, com preço
 {% assign nuuvem = site.data.nuuvem %}
 {% assign catalogo = "https://www.nuuvem.com/br-pt/catalog/price/promo/sort/bestselling/sort-mode/desc" | url_encode | prepend: site.nuuvem_parceiro %}
 {% assign total = 0 %}
-<section class="page wrap promocoes">
-  <div class="gratis-topo">
-    <div>
-      <h1>Jogos em promoção</h1>
-      <p class="achados-lead">Ofertas de PC e consoles em lojas oficiais, com preço em reais. Quando o prazo acaba, o jogo sai da lista.</p>
-    </div>
-    {% include px/moeda.svg %}
+<section class="page wrap vitrine">
+  <h1>Jogos em promoção</h1>
+  <p class="achados-lead">Ofertas de PC e consoles em lojas oficiais, com preço em reais. Quando o prazo acaba, o jogo sai da lista.</p>
+
+  {% comment %} Os botões só aparecem com JavaScript; as quantidades vêm de assets/js/prazos.js. {% endcomment %}
+  <div class="filtros" role="group" aria-label="Filtrar por plataforma" data-filtros hidden>
+    <button type="button" data-filtro="" aria-pressed="true">Todos</button>
+    {% assign plataformas = "PC,PlayStation,Xbox,Switch" | split: "," %}
+    {% for p in plataformas %}<button type="button" data-filtro="{{ p }}" aria-pressed="false">{{ p }} (<span></span>)</button>
+    {% endfor %}
   </div>
 
-  <h2 class="promo-loja">No PC, pela Nuuvem</h2>
-  <p class="achados-aviso">Loja brasileira que vende chaves para ativar na Steam e em outras plataformas. Os links são de parceiro: a Daily Quest recebe uma comissão pelas compras, sem custo a mais para você.</p>
-
   {% for grupo in nuuvem.grupos %}
+  {% assign maior = 0 %}
+  {% if forloop.first %}
+    {% for item in grupo.itens %}
+    {% assign fim = item.ate %}
+    {% if fim.size == 10 %}{% assign fim = fim | append: " 23:59" %}{% endif %}
+    {% if fim > agora and item.desconto > maior %}{% assign maior = item.desconto %}{% assign escolhido = item.url %}{% endif %}
+    {% endfor %}
+  {% endif %}
   {% assign visiveis = 0 %}
   {% capture itens %}
     {% for item in grupo.itens %}
@@ -27,18 +35,21 @@ description: Jogos em promoção para PC, PlayStation, Xbox e Switch, com preço
     {% if fim.size == 10 %}{% assign fim = fim | append: " 23:59" %}{% endif %}
     {% if fim <= agora %}{% continue %}{% endif %}
     {% assign visiveis = visiveis | plus: 1 %}
+    {% assign destaque = false %}
+    {% if maior > 0 and item.url == escolhido %}{% assign destaque = true %}{% endif %}
     {% assign link = item.url | url_encode | prepend: site.nuuvem_parceiro %}
     {% capture etiqueta %}PC · chave {{ item.chave }}{% endcapture %}
-    {% include promo.html item=item etiqueta=etiqueta link=link botao="Ver na Nuuvem" parceiro=true %}
+    {% include promo.html item=item etiqueta=etiqueta plat="PC" link=link botao="Ver na Nuuvem" parceiro=true destaque=destaque %}
     {% endfor %}
   {% endcapture %}
   {% assign total = total | plus: visiveis %}
-  <div data-grupo{% if visiveis == 0 %} hidden{% endif %}>
-    <h3 class="promo-grupo">{{ grupo.nome }}</h3>
-    <ul class="promo-lista">{{ itens }}</ul>
+  <div class="vit-grupo" data-grupo{% if forloop.first %} data-destaque="desconto"{% endif %}{% if visiveis == 0 %} hidden{% endif %}>
+    <h2>{% if forloop.first %}No PC, pela Nuuvem{% else %}{{ grupo.nome | replace_first: "Por ", "PC por " }}{% endif %}</h2>
+    <p class="vit-aviso">{% if forloop.first %}Loja brasileira que vende chaves para ativar na Steam e em outras plataformas. Os links são de parceiro: a Daily Quest recebe uma comissão pelas compras, sem custo a mais para você.{% else %}Também na Nuuvem, com links de parceiro.{% endif %}</p>
+    <ul>{{ itens }}</ul>
   </div>
   {% endfor %}
-  <p class="more-wrap"><a class="pill pill-gold" href="{{ catalogo | escape }}" rel="sponsored nofollow noopener" target="_blank">Ver todas as promoções da Nuuvem</a></p>
+  <p class="more-wrap" data-so="PC"><a class="pill pill-gold" href="{{ catalogo | escape }}" rel="sponsored nofollow noopener" target="_blank">Ver todas as promoções da Nuuvem</a></p>
 
   {% assign visiveis = 0 %}
   {% capture itens %}
@@ -47,14 +58,19 @@ description: Jogos em promoção para PC, PlayStation, Xbox e Switch, com preço
     {% if fim.size == 10 %}{% assign fim = fim | append: " 23:59" %}{% endif %}
     {% if fim <= agora %}{% continue %}{% endif %}
     {% assign visiveis = visiveis | plus: 1 %}
-    {% include promo.html item=item etiqueta=item.plataforma link=item.link botao="Ver oferta" %}
+    {% assign plat = "" %}
+    {% if item.plataforma contains "Switch" %}{% assign plat = plat | append: " Switch" %}{% endif %}
+    {% if item.plataforma contains "PS" or item.plataforma contains "PlayStation" %}{% assign plat = plat | append: " PlayStation" %}{% endif %}
+    {% if item.plataforma contains "Xbox" %}{% assign plat = plat | append: " Xbox" %}{% endif %}
+    {% assign plat = plat | strip %}
+    {% include promo.html item=item etiqueta=item.plataforma plat=plat link=item.link botao="Ver oferta" %}
     {% endfor %}
   {% endcapture %}
   {% assign total = total | plus: visiveis %}
-  <div data-grupo{% if visiveis == 0 %} hidden{% endif %}>
-    <h2 class="promo-loja">Nos consoles</h2>
-    <p class="achados-lead">Escolhidas nas edições da Daily Quest, com preços das lojas oficiais do Brasil.</p>
-    <ul class="promo-lista">{{ itens }}</ul>
+  <div class="vit-grupo" data-grupo{% if visiveis == 0 %} hidden{% endif %}>
+    <h2>Nos consoles</h2>
+    <p class="vit-aviso">Escolhidas nas edições da Daily Quest, com preços das lojas oficiais do Brasil.</p>
+    <ul>{{ itens }}</ul>
   </div>
   <p class="gratis-vazio" data-vazio{% if total > 0 %} hidden{% endif %}>Nenhuma promoção na lista agora. Ela é atualizada de segunda a sexta.</p>
 

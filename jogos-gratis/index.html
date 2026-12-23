@@ -4,21 +4,27 @@ title: Jogos grátis
 description: Jogos grátis para PC, PlayStation, Xbox e Switch agora, com o prazo de cada um. Epic Games Store, PS Plus, demos e mais.
 ---
 {% assign agora = site.time | date: "%Y-%m-%d %H:%M" %}
-<section class="page wrap-narrow achados gratis">
-  <div class="gratis-topo">
-    <div>
-      <h1>Jogos grátis</h1>
-      <p class="achados-lead">O que dá para jogar sem pagar agora no PC e nos consoles. Quando o prazo acaba, o item sai da lista.</p>
-    </div>
-    {% include px/presente.svg %}
-  </div>
+<section class="page wrap vitrine">
+  <h1>Jogos grátis</h1>
+  <p class="achados-lead">O que dá para jogar sem pagar agora no PC e nos consoles. Quando o prazo acaba, o item sai da lista.</p>
 
   {% comment %}
   Os vencidos saem na montagem do site; os que vencem (ou começam) depois dela
-  são tratados no navegador por assets/js/prazos.js.
+  são tratados no navegador por assets/js/prazos.js, que também troca o destaque.
+  O destaque é o item do primeiro grupo que acaba antes.
   {% endcomment %}
   {% assign total = 0 %}
   {% for grupo in site.data.jogos_gratis.grupos %}
+  {% assign primeiro = "" %}
+  {% if forloop.first %}
+    {% for item in grupo.itens %}
+    {% assign ate = item.ate %}
+    {% if ate and ate.size == 10 %}{% assign ate = ate | append: " 23:59" %}{% endif %}
+    {% if ate == nil or ate <= agora %}{% continue %}{% endif %}
+    {% if item.de and item.de > agora %}{% continue %}{% endif %}
+    {% if primeiro == "" or ate < primeiro %}{% assign primeiro = ate %}{% assign escolhido = item.nome %}{% endif %}
+    {% endfor %}
+  {% endif %}
   {% assign visiveis = 0 %}
   {% capture itens %}
     {% for item in grupo.itens %}
@@ -30,21 +36,33 @@ description: Jogos grátis para PC, PlayStation, Xbox e Switch agora, com o praz
     {% assign futuro = false %}
     {% if de and de > agora %}{% assign futuro = true %}{% else %}{% assign visiveis = visiveis | plus: 1 %}{% endif %}
     {% assign botao = item.botao | default: "Detalhes" %}
-    <li class="achado" data-item{% if de %} data-de="{{ de | replace: ' ', 'T' }}:00-03:00"{% endif %}{% if ate %} data-ate="{{ ate | replace: ' ', 'T' }}:00-03:00"{% endif %}{% if futuro %} hidden{% endif %}>
-      <div>
-        <p class="gratis-meta"><b>{{ item.loja }}</b> · {{ item.plataformas }}</p>
+    {% assign destaque = false %}
+    {% if primeiro != "" and item.nome == escolhido %}{% assign destaque = true %}{% endif %}
+    <li class="{% if item.jogos %}painel{% else %}vit{% if destaque %} destaque{% endif %}{% endif %}" data-item{% if de %} data-de="{{ de | replace: ' ', 'T' }}:00-03:00"{% endif %}{% if ate %} data-ate="{{ ate | replace: ' ', 'T' }}:00-03:00"{% endif %}{% if futuro %} hidden{% endif %}>
+      {% unless item.jogos %}{% include capa.html imagem=item.imagem presente=true ja=destaque %}{% endunless %}
+      <div class="vit-corpo">
+        <p class="vit-meta"><b>{{ item.loja }}</b> · {{ item.plataformas }}</p>
         <h3>{{ item.nome }}</h3>
         {% if item.texto %}<p>{{ item.texto }}</p>{% endif %}
-        {% if ate %}<p class="gratis-prazo" data-prazo><span data-acaba-logo hidden>Acaba logo: </span>até {{ ate | date: "%-d/%-m" }}{% if item.ate.size > 10 %}, às {{ ate | date: "%-H" }}h{{ ate | date: "%M" | replace: "00", "" }}{% endif %}</p>{% endif %}
+        {% if ate and forloop.parentloop.first %}<div class="relogio" data-relogio aria-hidden="true" hidden><span><b></b><i></i></span><span><b></b><i></i></span><span><b></b><i></i></span></div>{% endif %}
+        <div class="vit-fim">
+          {% if ate %}<p class="vit-prazo" data-prazo><span data-acaba-logo hidden>Acaba logo: </span>até {{ ate | date: "%-d/%-m" }}{% if item.ate.size > 10 %}, às {{ ate | date: "%-H" }}h{{ ate | date: "%M" | replace: "00", "" }}{% endif %}</p>{% endif %}
+          <a class="pill {% if botao == 'Resgatar' %}pill-gold{% elsif botao == 'Ver jogos' %}pill-light{% else %}pill-ghost{% endif %}" href="{{ item.link }}" rel="noopener" target="_blank" aria-label="{{ botao }}: {{ item.nome | escape }}">{{ botao }}</a>
+        </div>
       </div>
-      <a class="pill {% if botao == 'Resgatar' %}pill-gold{% elsif botao == 'Ver jogos' %}pill-light{% else %}pill-ghost{% endif %}" href="{{ item.link }}" rel="noopener" target="_blank" aria-label="{{ botao }}: {{ item.nome | escape }}">{{ botao }}</a>
+      {% if item.jogos %}
+      <ul class="painel-jogos">
+        {% for jogo in item.jogos %}<li>{% include capa.html imagem=jogo.imagem %}<b>{{ jogo.nome }}</b></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
     </li>
     {% endfor %}
   {% endcapture %}
   {% assign total = total | plus: visiveis %}
-  <div data-grupo{% if visiveis == 0 %} hidden{% endif %}>
+  <div class="vit-grupo" data-grupo{% if forloop.first %} data-destaque="prazo"{% endif %}{% if visiveis == 0 %} hidden{% endif %}>
     <h2>{{ grupo.nome }}</h2>
-    <ul class="achados-lista">{{ itens }}</ul>
+    <ul>{{ itens }}</ul>
   </div>
   {% endfor %}
   <p class="gratis-vazio" data-vazio{% if total > 0 %} hidden{% endif %}>Nenhum jogo grátis na lista agora. Ela é atualizada de segunda a sexta.</p>

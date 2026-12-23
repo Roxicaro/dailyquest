@@ -6,7 +6,11 @@
 #   ate: prazo, "AAAA-MM-DD HH:MM" (horário de Brasília) ou "AAAA-MM-DD" (vale até o fim do dia).
 #        O item some sozinho quando o prazo acaba. Sem prazo conhecido, não coloque o campo.
 #   de: início, no mesmo formato. O item só aparece a partir desse momento.
+#   imagem: capa, preenchida por `python scripts/capas.py`. Sem ela, a página mostra um desenho.
+#   jogos: opcional, para assinaturas com vários jogos (PS Plus do mês). Lista de "- nome: ...",
+#        cada um com a própria imagem; "nome" e "texto" do item viram o título e a frase do painel.
 #   botao: opcional, "Resgatar", "Ver jogos" ou "Detalhes" (padrão)
+# O item do primeiro grupo que acaba antes vira o destaque da página, com contagem regressiva.
 # Datas sempre entre aspas. Um grupo sem nenhum item visível some da página.
 
 atualizado: "2026-12-23"
@@ -14,22 +18,24 @@ atualizado: "2026-12-23"
 grupos:
   - nome: Para resgatar e guardar
     itens:
-      - nome: Dungeon Clawler
+      - nome: Fortune Seller
+        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3874000/d06b9be66026484ed6d8b52c4c9ff5dab79dfd6b/header.jpg?t=1797935172"
         loja: Epic Games Store
         plataformas: PC
-        de: "2026-12-22 13:00"
-        ate: "2026-12-23 13:00"
+        de: "2026-12-23 13:00"
+        ate: "2026-12-24 13:00"
         link: https://store.epicgames.com/pt-BR/free-games
         botao: Resgatar
       - nome: Jogo misterioso da Epic
         loja: Epic Games Store
         plataformas: PC
         texto: A Epic só revela o nome na hora da troca.
-        de: "2026-12-23 13:00"
-        ate: "2026-12-24 13:00"
+        de: "2026-12-24 13:00"
+        ate: "2026-12-25 13:00"
         link: https://store.epicgames.com/pt-BR/free-games
         botao: Resgatar
       - nome: Pacote Godzilla de Dave the Diver
+        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/81bdb3bce15d27ca1b4554a642d91096e89be229/header.jpg?t=1791478061"
         loja: PlayStation Store
         plataformas: PS4 e PS5
         texto: Conteúdo extra. Quem resgatar no prazo continua com ele.
@@ -42,10 +48,17 @@ grupos:
 
   - nome: Com assinatura
     itens:
-      - nome: "Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 e Amnesia: The Bunker"
+      - nome: PS Plus de dezembro
         loja: PS Plus
         plataformas: PlayStation
-        texto: Jogos de dezembro para todos os planos da PS Plus.
+        texto: Para todos os planos da PS Plus.
+        jogos:
+          - nome: "Tony Hawk's Pro Skater 3+4"
+            imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2545710/header.jpg?t=1771354447"
+          - nome: Dragon Ball Xenoverse 2
+            imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/454650/header.jpg?t=1788407827"
+          - nome: "Amnesia: The Bunker"
+            imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1944430/header.jpg?t=1786607210"
         ate: "2027-01-04"
         link: https://blog.br.playstation.com/2026/11/25/jogos-mensais-playstation-plus-de-dezembro-tony-hawks-pro-skater-34-dragon-ball-xenoverse-2-amnesia-the-bunker/
         botao: Ver jogos
@@ -53,16 +66,19 @@ grupos:
   - nome: Grátis sem prazo
     itens:
       - nome: Path of Exile 2
+        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797984923"
         loja: Jogo completo
         plataformas: PC, PS5 e Xbox Series X|S
         texto: RPG de ação, com os Atos 5 e 6 da versão 1.0.
         link: https://store.steampowered.com/app/2694490/
       - nome: "Ace Combat 8: Wings of Theve"
+        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575"
         loja: Demo
         plataformas: PS5, Xbox Series X|S e Steam
         texto: Vai até a missão 4, e o progresso passa para o jogo completo.
         link: https://gamingroute.com/ace-combat-8-demo/
       - nome: Stranger Than Heaven
+        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1797935613"
         loja: Demo
         plataformas: PS5 e Xbox Series X|S
         link: https://simulationdaily.com/news/today-in-gaming-news-december-17-2026

@@ -221,40 +221,96 @@ h1, h2, h3 { line-height: 1.2; }
 .achados-grupo { font-size: 17px; color: var(--line); margin: 26px 0 12px; }
 .achados-data { color: var(--muted); font-size: 14px; margin: 32px 0 0; }
 
-/* ---------- Jogos grátis ---------- */
-.gratis-topo { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-.gratis-topo .px { --px-h: 72px; }
-.page.gratis h1 { margin-bottom: 12px; }
-.gratis .achado > div { flex: 1; min-width: 0; }
-.gratis [hidden], .promocoes [hidden] { display: none; }
-.achado .gratis-meta { font-size: 14px; margin: 0 0 4px; }
-.gratis-meta b { color: var(--text); }
-.achado .gratis-prazo { color: var(--text); font-weight: 600; margin-top: 8px; }
-.gratis-prazo::first-letter, .promo-prazo::first-letter { text-transform: uppercase; }
-.achado .gratis-prazo.acaba-logo { color: var(--accent); }
-.gratis-vazio { color: var(--muted); margin: 32px 0 0; }
+/* ---------- Vitrine: jogos grátis e promoções ---------- */
+.vitrine [hidden] { display: none; }
+.page.vitrine h1 { font-size: clamp(34px, 6vw, 56px); margin-bottom: 12px; }
+.vitrine .achados-lead { max-width: 38em; margin: 0; }
 .nowrap { white-space: nowrap; }
+.gratis-vazio { color: var(--muted); margin: 32px 0 0; }
 
-/* ---------- Jogos em promoção ---------- */
-.page.promocoes h1 { margin-bottom: 12px; }
-.promocoes .promo-loja { font-family: var(--display); font-weight: 400; font-size: clamp(23px, 4vw, 30px); color: var(--accent); margin: 40px 0 14px; }
-.promo-grupo { font-size: 19px; margin: 28px 0 14px; }
-.promo-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.promo { display: flex; flex-direction: column; background: var(--surface); border: 2px solid var(--line); border-radius: 24px; padding: 18px 20px 20px; }
-.promo p { margin: 0; }
-.promo h3 { margin: 10px 0 12px; font-size: 18px; }
-.promo-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--muted); }
-.promo-desc { background: var(--accent); color: var(--accent-ink); border-radius: 9999px; padding: 2px 10px; font-size: 15px; }
-.promo .promo-preco { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: auto; }
-.promo-preco del { color: var(--muted); font-size: 15px; }
-.promo-preco strong { font-size: 25px; line-height: 1.2; }
-.promo-prazo { color: var(--muted); font-size: 14px; }
-.promo-prazo.acaba-logo { color: var(--accent); font-weight: 600; }
-.promo .pill { margin-top: 14px; }
+/* O destaque sobe para antes do título do grupo (order), sem mudar a ordem do HTML */
+.vit-grupo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+.vit-grupo > ul { display: contents; list-style: none; }
+.vit-grupo > * , .vit { order: 1; }
+.vit-grupo > h2, .vit-grupo > .vit-aviso { order: 0; grid-column: 1 / -1; }
+.page.vitrine h2 { font-family: var(--display); font-weight: 400; font-size: clamp(23px, 4vw, 30px); line-height: 1.15; margin: 18px 0 0; }
+.vit-aviso { color: var(--muted); font-size: 14px; max-width: 62em; margin: -10px 0 0; }
+.so-destaques > h2, .so-destaques > .vit-aviso { display: none; }
+
+.capa { position: relative; aspect-ratio: 460 / 215; background: var(--surface-2); display: grid; place-items: center; overflow: hidden; flex: none; }
+.capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.vit { display: flex; flex-direction: column; background: var(--surface); border-radius: 22px; overflow: hidden; transition: transform .15s; }
+.vit:hover { transform: translateY(-4px); }
+.vit-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; }
+.vit-corpo p { margin: 0; color: var(--muted); font-size: 14px; }
+.vit-corpo h3 { margin: 0; font-size: 19px; text-wrap: balance; }
+.vit-meta b { color: var(--text); }
+.vit-corpo .vit-prazo.acaba-logo, .vit-corpo .vit-nota { color: var(--accent); font-weight: 600; }
+.vit-prazo::first-letter { text-transform: uppercase; }
+.vit-fim { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.vit-fim .pill { flex: none; margin-left: auto; padding: 8px 16px; font-size: 15px; }
+.vit-desc { align-self: flex-end; position: relative; margin: -36px 0 -4px; background: var(--accent); color: var(--accent-ink); font: 400 18px/1 var(--display); padding: 8px 11px; border-radius: 12px; }
+.vit-preco del { display: block; line-height: 1.2; }
+.vit-preco strong { color: var(--text); font-size: 24px; line-height: 1.15; white-space: nowrap; }
+.vit:not(.destaque) .so-destaque { display: none; }
+
+/* Um cartão sozinho ocupa a linha toda */
+@media (min-width: 561px) {
+  .so-um .vit:not(.destaque) { grid-column: 1 / -1; flex-direction: row; }
+  .so-um .vit:not(.destaque) .capa { width: 42%; min-height: 190px; aspect-ratio: auto; }
+  .so-um .vit:not(.destaque) .vit-corpo { padding: 24px 26px; }
+  .so-um .vit:not(.destaque) .vit-desc { margin: 0; }
+}
+
+.vit.destaque { order: -1; grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; background: var(--accent); color: var(--accent-ink); border-radius: 32px; }
+.vit.destaque:hover { transform: none; }
+.destaque .capa { order: 1; aspect-ratio: auto; min-height: 230px; background: #5fa8e8; }
+.destaque .capa .px { --px-h: 110px; }
+/* A capa aparece inteira, sobre uma cópia desfocada dela mesma */
+.destaque .capa::before { content: ""; position: absolute; inset: -30px; background: var(--img, none) center / cover; filter: blur(18px) brightness(.8); }
+.destaque .capa .px { position: relative; }
+.destaque .capa img { object-fit: contain; }
+.destaque .vit-corpo { padding: 34px 36px; gap: 12px; align-items: flex-start; justify-content: center; }
+.destaque .vit-corpo p, .destaque .vit-meta b, .destaque .vit-preco strong, .destaque .vit-corpo .vit-prazo.acaba-logo { color: inherit; font-size: 16px; }
+.destaque h3 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.05; }
+.destaque .vit-desc { display: none; }
+.destaque .vit-fim { margin: 0; padding: 0; flex-wrap: wrap; justify-content: flex-start; gap: 12px 20px; }
+.destaque .vit-fim .pill { margin: 0; padding: 10px 22px; font-size: 16px; background: var(--accent-ink); border-color: var(--accent-ink); color: var(--text); }
+.destaque .vit-fim .pill:hover { background: #3a3226; color: #fff; }
+.destaque .vit-preco { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+.destaque .vit-preco strong { font: 400 38px/1 var(--display); }
+.destaque .vit-corpo .vit-parceiro { font-size: 14px; }
+.relogio { display: flex; gap: 8px; }
+.relogio span { width: 74px; padding: 8px 0; border-radius: 12px; background: var(--accent-ink); color: var(--accent); text-align: center; font-size: 13px; line-height: 1.2; }
+.relogio b { display: block; font: 400 28px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.relogio i { font-style: normal; }
+
+/* Assinatura com vários jogos */
+.painel { order: 1; grid-column: 1 / -1; background: #5fa8e8; color: var(--accent-ink); border-radius: 28px; padding: 26px; }
+.painel .vit-corpo { padding: 0 0 20px; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; }
+.painel .vit-corpo > * { grid-column: 1; }
+.painel .vit-corpo p, .painel .vit-meta b, .painel .vit-corpo .vit-prazo.acaba-logo { color: inherit; font-size: 15px; }
+.painel h3 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 3.6vw, 28px); }
+.painel .vit-corpo .vit-fim { grid-column: 1 / -1; margin: 0; padding: 0; }
+.painel .pill, .painel .pill:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--text); }
+.painel-jogos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.painel-jogos li { background: var(--accent-ink); color: var(--text); border-radius: 16px; overflow: hidden; }
+.painel-jogos b { display: block; padding: 12px 14px; font-size: 16px; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.filtros button { font: 600 15px var(--font); color: var(--text); background: none; border: 2px solid var(--soft); border-radius: 9999px; padding: 8px 16px; cursor: pointer; }
+.filtros button:hover { border-color: var(--line); }
+.filtros button[aria-pressed="true"] { background: var(--line); border-color: var(--line); color: var(--accent-ink); }
+.filtros button:focus-visible, .vitrine .pill:focus-visible { outline: 3px solid #5fa8e8; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .vit { transition: none; } .vit:hover { transform: none; } }
+
 .feature p + p { margin-top: 10px; }
 
 @media (max-width: 860px) {
-  .promo-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vit-grupo, .painel-jogos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vit.destaque { grid-template-columns: 1fr; }
+  .destaque .capa { order: 0; min-height: 0; aspect-ratio: 460 / 215; }
   .features { grid-template-columns: repeat(2, 1fr); }
   .edition-list { grid-template-columns: 1fr; }
 }
@@ -264,10 +320,11 @@ h1, h2, h3 { line-height: 1.2; }
   .nav { order: 1; width: 100%; margin-left: 0; }
 }
 @media (max-width: 560px) {
-  .gratis-topo .px { --px-h: 52px; }
-  .gratis .achado > div, .gratis .achado .pill { width: 100%; }
+  .vit.destaque { border-radius: 26px; }
+  .destaque .vit-corpo { padding: 24px 22px; }
+  .painel { padding: 20px 18px; }
   body { font-size: 16px; }
-  .promo-lista { grid-template-columns: 1fr; }
+  .vit-grupo, .painel-jogos { grid-template-columns: minmax(0, 1fr); }
   .nav { justify-content: space-between; gap: 10px; font-size: 15px; }
   .achado { flex-direction: column; align-items: flex-start; }
   .logo { font-size: 19px; gap: 8px; }

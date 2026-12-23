@@ -17,6 +17,10 @@ Apenas o seu **endereço de e-mail**, informado por você ao se inscrever, a dat
 
 Para saber quantas pessoas visitam o site e quais páginas são mais lidas, usamos o Cloudflare Web Analytics. Ele **não usa cookies** e não identifica quem você é: conta apenas visitas de forma agregada (página acessada, país, tipo de dispositivo e site de origem).
 
+## Imagens dos jogos
+
+Nas páginas de jogos grátis e de promoções, as capas são carregadas direto dos servidores da Steam e da Nuuvem. Como em qualquer imagem da internet, eles recebem o endereço IP e o tipo de navegador de quem abre a página. Não enviamos a eles o seu e-mail nem a página que você está lendo.
+
 ## Para que usamos
 
 Somente para enviar a newsletter Daily Quest e comunicações sobre ela. **Não vendemos, alugamos nem compartilhamos o seu e-mail** com anunciantes ou terceiros. Os anunciantes aparecem dentro da newsletter, mas não recebem dados dos leitores.

@@ -1,10 +1,19 @@
-{% comment %} Cartão de promoção. Parâmetros: item, etiqueta, link, botao, parceiro {% endcomment %}
+{% comment %} Cartão de promoção. Parâmetros: item, etiqueta, plat (filtro), link, botao, parceiro, destaque {% endcomment %}
 {% assign ate = include.item.ate %}
 {% if ate.size == 10 %}{% assign ate = ate | append: " 23:59" %}{% endif %}
-<li class="promo" data-item data-ate="{{ ate | replace: ' ', 'T' }}:00-03:00">
-  <p class="promo-topo"><span>{{ include.etiqueta }}</span><b class="promo-desc">-{{ include.item.desconto }}%</b></p>
-  <h3>{{ include.item.nome }}</h3>
-  <p class="promo-preco">{% if include.item.antes %}<del><span class="sr-only">De </span>R$ {{ include.item.antes }}</del> {% endif %}<strong><span class="sr-only">por </span>R$ {{ include.item.preco }}</strong></p>
-  <p class="promo-prazo" data-prazo><span data-acaba-logo hidden>Acaba logo: </span>até {{ ate | date: "%-d/%-m" }}{% if include.item.ate.size > 10 %}, às {{ ate | date: "%-H" }}h{{ ate | date: "%M" | replace: "00", "" }}{% endif %}{% if include.item.nota %} · {{ include.item.nota }}{% endif %}</p>
-  <a class="pill {% if include.parceiro %}pill-gold{% else %}pill-ghost{% endif %}" href="{{ include.link | escape }}" rel="{% if include.parceiro %}sponsored nofollow {% endif %}noopener" target="_blank" aria-label="{{ include.botao }}: {{ include.item.nome | escape }}">{{ include.botao }}</a>
+<li class="vit{% if include.destaque %} destaque{% endif %}" data-item data-plat="{{ include.plat }}" data-desconto="{{ include.item.desconto }}" data-ate="{{ ate | replace: ' ', 'T' }}:00-03:00">
+  {% include capa.html imagem=include.item.imagem ja=include.destaque %}
+  <div class="vit-corpo">
+    <b class="vit-desc">-{{ include.item.desconto }}%</b>
+    <p class="so-destaque"><b>Maior desconto entre os mais vendidos</b></p>
+    <p class="vit-meta">{{ include.etiqueta }}</p>
+    <h3>{{ include.item.nome }}</h3>
+    <p class="vit-prazo" data-prazo><span data-acaba-logo hidden>Acaba logo: </span>até {{ ate | date: "%-d/%-m" }}{% if include.item.ate.size > 10 %}, às {{ ate | date: "%-H" }}h{{ ate | date: "%M" | replace: "00", "" }}{% endif %}</p>
+    {% if include.item.nota %}<p class="vit-nota">{{ include.item.nota }}</p>{% endif %}
+    <div class="vit-fim">
+      <p class="vit-preco">{% if include.item.antes %}<del><span class="sr-only">De </span>R$ {{ include.item.antes }}</del> {% endif %}<strong><span class="sr-only">por </span>R$ {{ include.item.preco }}</strong></p>
+      <a class="pill {% if include.parceiro %}pill-gold{% else %}pill-ghost{% endif %}" href="{{ include.link | escape }}" rel="{% if include.parceiro %}sponsored nofollow {% endif %}noopener" target="_blank" aria-label="{{ include.botao }}: {{ include.item.nome | escape }}">{{ include.botao }}</a>
+    </div>
+    {% if include.parceiro %}<p class="so-destaque vit-parceiro">Link de parceiro</p>{% endif %}
+  </div>
 </li>
