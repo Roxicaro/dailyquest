@@ -5,7 +5,7 @@
 #   ate: "AAAA-MM-DD" (vale até o fim do dia) ou "AAAA-MM-DD HH:MM", horário de Brasília.
 #        O item some sozinho depois disso. Sem data de término, não entra aqui.
 
-atualizado: "2026-12-22"
+atualizado: "2026-12-23"
 
 itens:
   - nome: "Red Dead Redemption 2"
