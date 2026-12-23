@@ -7,7 +7,8 @@ layout: default
   <p class="edition-meta"><b>Edição #{{ page.numero }}</b> · {{ page.date | date: "%-d" }} de {{ meses[mes_idx] }} de {{ page.date | date: "%Y" }}</p>
   <h1 class="edition-title">{{ page.title }}</h1>
   <div class="edition-body">
-    {{ content }}
+    {%- comment -%} Links de parceiro (Rakuten e Amazon) levam rel="sponsored", como o Google pede. O e-mail não passa por aqui. {%- endcomment -%}
+    {{ content | replace: '<a href="https://click.linksynergy.com', '<a rel="sponsored nofollow noopener" href="https://click.linksynergy.com' | replace: '<a href="https://www.amazon.com.br', '<a rel="sponsored nofollow noopener" href="https://www.amazon.com.br' }}
   </div>
   {% capture whats %}{{ page.title }} {{ page.url | absolute_url }}{% endcapture %}
   <p class="share"><a class="pill pill-ghost" href="https://wa.me/?text={{ whats | strip | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></p>
@@ -34,6 +35,22 @@ layout: default
   </section>
   {% endif %}
 </article>
+
+{% comment %} Dados estruturados: título, data e imagem da edição para o Google {% endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | default: site.description | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "inLanguage": {{ site.lang | jsonify }},
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "image": [{{ '/assets/img/og-image.png' | absolute_url | jsonify }}],
+  "author": { "@type": "Organization", "name": {{ site.title | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} },
+  "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }}, "logo": { "@type": "ImageObject", "url": {{ '/assets/img/avatar-512.png' | absolute_url | jsonify }} } }
+}
+</script>
 
 <section class="wrap-narrow">
   {% include signup.html titulo="Receba a próxima edição no seu e-mail" %}
