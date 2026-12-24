@@ -13,7 +13,7 @@
 # O item do primeiro grupo que acaba antes vira o destaque da página, com contagem regressiva.
 # Datas sempre entre aspas. Um grupo sem nenhum item visível some da página.
 
-atualizado: "2026-12-23"
+atualizado: "2026-12-24"
 
 grupos:
   - nome: Para resgatar e guardar
@@ -82,3 +82,9 @@ grupos:
         loja: Demo
         plataformas: PS5 e Xbox Series X|S
         link: https://simulationdaily.com/news/today-in-gaming-news-december-17-2026
+      - nome: Curse of the Crimson Stag
+        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4669670/6e0d80da309960cd837eaa5c3a516c0d1ba74feb/header_alt_assets_0.jpg?t=1797430348"
+        loja: Demo
+        plataformas: PC
+        texto: Aventura de mistério num hotel abandonado. O jogo completo sai em 18/1/2027.
+        link: https://gamingroute.com/curse-crimson-stag-release-date/
