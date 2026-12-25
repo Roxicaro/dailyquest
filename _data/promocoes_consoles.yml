@@ -6,7 +6,7 @@
 #   ate: "AAAA-MM-DD" (vale até o fim do dia) ou "AAAA-MM-DD HH:MM", horário de Brasília.
 #        O item some sozinho depois disso. Sem data de término, não entra aqui.
 
-atualizado: "2026-12-24"
+atualizado: "2026-12-25"
 
 itens:
   - nome: "The Witcher 3: Wild Hunt - Remastered"
@@ -17,6 +17,14 @@ itens:
     preco: "63,99"
     desconto: 60
     ate: "2027-01-07"
+  - nome: "Clair Obscur: Expedition 33"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/be3305b02d4db0dffa3458537118423bf2792d7e/header.jpg?t=1797521634"
+    plataforma: "PS5"
+    link: "https://www.dekudeals.com/items/clair-obscur-expedition-33?country=br"
+    antes: "249,50"
+    preco: "174,65"
+    desconto: 30
+    ate: "2027-01-09"
   - nome: "Nioh 3"
     imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681010/a21264e9fd476dcb2901c2432b598107d024c5a8/header.jpg?t=1796892629"
     plataforma: "PS5"
@@ -42,6 +50,22 @@ itens:
     preco: "74,97"
     desconto: 75
     ate: "2027-01-09"
+  - nome: "Silent Hill f"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2947440/7e5d923ac622bd1775ebc9b5d4b5b0a24bf5ed40/header.jpg?t=1770169624"
+    plataforma: "PS5"
+    link: "https://www.dekudeals.com/items/silent-hill-f?country=br"
+    antes: "399,90"
+    preco: "111,97"
+    desconto: 72
+    ate: "2027-01-09"
+  - nome: "LEGO Harry Potter Collection"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2950340/header.jpg?t=1781547985"
+    plataforma: "Xbox"
+    link: "https://www.xbox.com/pt-BR/games/store/lego-harry-potter-collection/c3qj2z8q7hfr"
+    antes: "99,99"
+    preco: "14,99"
+    desconto: 85
+    ate: "2027-01-07"
   - nome: "Stellar Blade"
     imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3489700/header.jpg?t=1776466244"
     plataforma: "PS5"
@@ -76,38 +100,12 @@ itens:
     preco: "29,99"
     desconto: 90
     ate: "2026-12-31"
-  - nome: "South of Midnight Weaver's Edition"
-    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1934570/56f64e713504dd2558077d038eb7470c8689a559/header.jpg?t=1791208700"
-    plataforma: "Switch 2"
-    link: "https://www.dekudeals.com/items/south-of-midnight-premium-edition?country=br"
-    antes: "199,00"
-    preco: "139,30"
-    desconto: 30
-    ate: "2027-01-05"
-  - nome: "Sword of the Sea"
-    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2453160/0970ad83a138f75b1e48e41780ff2eb5f1d21379/header.jpg?t=1793291257"
-    plataforma: "Switch 2"
-    link: "https://www.dekudeals.com/items/sword-of-the-sea?country=br"
-    antes: "124,99"
-    preco: "82,99"
-    desconto: 34
+  - nome: "Sea of Stars"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1244090/2e96ccd2714fafb5a8df7ddd97ff01fef2096b29/header.jpg?t=1796951944"
+    plataforma: "Switch e Switch 2"
+    link: "https://www.dekudeals.com/items/sea-of-stars?country=br"
+    antes: "99,99"
+    preco: "49,99"
+    desconto: 50
     ate: "2027-01-04"
-    nota: "Menor preço da história"
-  - nome: "Tales of Berseria Remastered"
-    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2331020/687ea9888c0c0dac268c88ab97d60038518cded8/header.jpg?t=1773200891"
-    plataforma: "Switch"
-    link: "https://www.dekudeals.com/items/tales-of-berseria-remastered?country=br"
-    antes: "229,90"
-    preco: "137,94"
-    desconto: 40
-    ate: "2026-12-28"
-    nota: "Menor preço da história"
-  - nome: "Trails in the Sky 2nd Chapter"
-    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4225980/4d0a1769f70fbdd8d1d84d0ce06c21bb5c2d0790/header.jpg?t=1790979567"
-    plataforma: "Switch"
-    link: "https://www.dekudeals.com/items/trails-in-the-sky-2nd-chapter?country=br"
-    antes: "299,90"
-    preco: "239,92"
-    desconto: 20
-    ate: "2027-01-09"
-    nota: "Menor preço da história"
+    nota: "Iguala o menor preço"

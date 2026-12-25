@@ -13,27 +13,43 @@
 # O item do primeiro grupo que acaba antes vira o destaque da página, com contagem regressiva.
 # Datas sempre entre aspas. Um grupo sem nenhum item visível some da página.
 
-atualizado: "2026-12-24"
+atualizado: "2026-12-25"
 
 grupos:
   - nome: Para resgatar e guardar
     itens:
-      - nome: Fortune Seller
-        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3874000/d06b9be66026484ed6d8b52c4c9ff5dab79dfd6b/header.jpg?t=1797935172"
+      - nome: "Sea of Stars: Sunset Edition"
+        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1244090/2e96ccd2714fafb5a8df7ddd97ff01fef2096b29/header.jpg?t=1796951944"
         loja: Epic Games Store
         plataformas: PC
-        de: "2026-12-23 13:00"
-        ate: "2026-12-24 13:00"
+        texto: RPG por turnos inspirado nos clássicos.
+        de: "2026-12-24 13:00"
+        ate: "2026-12-25 13:00"
         link: https://store.epicgames.com/pt-BR/free-games
         botao: Resgatar
       - nome: Jogo misterioso da Epic
         loja: Epic Games Store
         plataformas: PC
         texto: A Epic só revela o nome na hora da troca.
-        de: "2026-12-24 13:00"
-        ate: "2026-12-25 13:00"
+        de: "2026-12-25 13:00"
+        ate: "2026-12-26 13:00"
         link: https://store.epicgames.com/pt-BR/free-games
         botao: Resgatar
+      - nome: Presentes de Natal do Marvel Rivals
+        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/f106388f368f46b5c6d70831968a5d7e79665efb/header_alt_assets_11.jpg?t=1798186226"
+        loja: Marvel Rivals
+        plataformas: PC e consoles
+        texto: Um presente por dia, até três, com Units e um emote.
+        ate: "2026-12-31 06:00"
+        link: https://pavegames.com.br/marvel-rivals-natal-2026-units-emote-gratis/
+        botao: Detalhes
+      - nome: 14 presentes do Winterfest no Fortnite
+        loja: Fortnite
+        plataformas: PC, consoles e celular
+        texto: Inclui as skins Snaffle e Tanker, sem gastar V-Bucks.
+        ate: "2027-01-08"
+        link: https://pavegames.com.br/fortnite-winterfest-2026-presentes-skins-gratis/
+        botao: Detalhes
       - nome: Pacote Godzilla de Dave the Diver
         imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/81bdb3bce15d27ca1b4554a642d91096e89be229/header.jpg?t=1791478061"
         loja: PlayStation Store
