@@ -1,6 +1,6 @@
 # Gerado por scripts/nuuvem.py. Não edite à mão: a rotina diária refaz este arquivo.
 # O link de parceiro é montado na página, a partir de nuuvem_parceiro em _config.yml.
-atualizado: "2026-12-25 07:49"
+atualizado: "2026-12-28 08:39"
 grupos:
   - nome: "Mais vendidos com desconto"
     itens:
@@ -28,22 +28,6 @@ grupos:
         preco: "169,90"
         desconto: 38
         ate: "2027-01-12"
-      - nome: "Ghost of Tsushima Director's Cut"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/ghost-of-tsushima-directors-cut"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/65e8b6f485c94d0016610795/banners/clkteouysqmblit20ku1.jpg"
-        antes: "249,90"
-        preco: "109,90"
-        desconto: 56
-        ate: "2027-01-04 13:30"
-      - nome: "Resident Evil Requiem"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/resident-evil-requiem"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/68eff7497168d2d3767fb964/banners/qrfzy94igjzcvgmidlbs.jpg"
-        antes: "299,00"
-        preco: "148,90"
-        desconto: 50
-        ate: "2027-01-08"
       - nome: "Silent Hill Homecoming"
         chave: "Steam"
         url: "https://www.nuuvem.com/br-pt/item/silent-hill-homecoming"
@@ -52,14 +36,14 @@ grupos:
         preco: "6,99"
         desconto: 80
         ate: "2027-01-08"
-      - nome: "The Last of Us Part II Remastered"
+      - nome: "Resident Evil Requiem"
         chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/the-last-of-us-part-ii-remastered"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/67812a13541e8b0939f62caa/banner/kaadyurc88eawo6o2se6.jpg"
-        antes: "199,90"
-        preco: "119,90"
-        desconto: 40
-        ate: "2027-01-04 13:30"
+        url: "https://www.nuuvem.com/br-pt/item/resident-evil-requiem"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/68eff7497168d2d3767fb964/banners/qrfzy94igjzcvgmidlbs.jpg"
+        antes: "299,00"
+        preco: "148,90"
+        desconto: 50
+        ate: "2027-01-08"
       - nome: "Resident Evil 4"
         chave: "Steam"
         url: "https://www.nuuvem.com/br-pt/item/resident-evil-4-remake"
@@ -76,6 +60,14 @@ grupos:
         preco: "89,90"
         desconto: 64
         ate: "2027-01-04 13:30"
+      - nome: "The Last of Us Part II Remastered"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/the-last-of-us-part-ii-remastered"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/67812a13541e8b0939f62caa/banner/kaadyurc88eawo6o2se6.jpg"
+        antes: "199,90"
+        preco: "119,90"
+        desconto: 40
+        ate: "2027-01-04 13:30"
       - nome: "Shovel Knight: Treasure Trove"
         chave: "Steam"
         url: "https://www.nuuvem.com/br-pt/item/shovel-knight-treasure-trove"
@@ -84,14 +76,6 @@ grupos:
         preco: "49,82"
         desconto: 34
         ate: "2027-01-08"
-      - nome: "Dying Light 2 Stay Human: Reloaded Edition"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/dying-light-2-stay-human-reloaded-edition"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/60b142dba3f8b14d12ea102d/banners/v1ta5sswsznzncczchbp.jpg"
-        antes: "249,00"
-        preco: "22,40"
-        desconto: 91
-        ate: "2027-01-04 14:30"
       - nome: "Final Fantasy VII Remake Intergrade"
         chave: "Steam"
         url: "https://www.nuuvem.com/br-pt/item/final-fantasy-vii-remake-intergrade"
@@ -108,6 +92,22 @@ grupos:
         preco: "11,99"
         desconto: 80
         ate: "2027-01-08"
+      - nome: "Silent Hill 2"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/silent-hill-2"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/6477899981a113001642b724/banners/pojnwuic1hekneagnqga.jpg"
+        antes: "285,36"
+        preco: "79,90"
+        desconto: 72
+        ate: "2027-01-08"
+      - nome: "Dying Light 2 Stay Human: Reloaded Edition"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/dying-light-2-stay-human-reloaded-edition"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/60b142dba3f8b14d12ea102d/banners/v1ta5sswsznzncczchbp.jpg"
+        antes: "249,00"
+        preco: "22,40"
+        desconto: 91
+        ate: "2027-01-04 14:30"
   - nome: "Por até R$ 30"
     itens:
       - nome: "Batman Arkham Collection"
@@ -118,12 +118,12 @@ grupos:
         preco: "24,49"
         desconto: 91
         ate: "2027-01-11"
-      - nome: "Life is Strange: Before the Storm"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/life-strange-storm"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/596f6d0defd2f00a3a0004a2/banners/ojguvtob6uh9rp4eepc3.jpg"
-        antes: "44,99"
-        preco: "8,99"
+      - nome: "Far Cry 4"
+        chave: "Ubisoft Connect"
+        url: "https://www.nuuvem.com/br-pt/item/far-cry-4"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/557dbc4f69702d0a9c0ee500/banners/deecllwth2ox1q9xct9m.jpg"
+        antes: "89,99"
+        preco: "17,99"
         desconto: 80
         ate: "2027-01-08"
       - nome: "Mortal Kombat 11"
@@ -134,14 +134,30 @@ grupos:
         preco: "11,49"
         desconto: 95
         ate: "2027-01-11"
-      - nome: "Far Cry 4"
-        chave: "Ubisoft Connect"
-        url: "https://www.nuuvem.com/br-pt/item/far-cry-4"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/557dbc4f69702d0a9c0ee500/banners/deecllwth2ox1q9xct9m.jpg"
-        antes: "89,99"
-        preco: "17,99"
-        desconto: 80
+      - nome: "Resident Evil 2"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/resident-evil-2-biohazard-re-2"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/5be42e2d2a1c6e697d85c92e/banners/hpjy3dx20zc4oyx59zjv.jpg"
+        antes: "169,00"
+        preco: "27,90"
+        desconto: 83
         ate: "2027-01-08"
+      - nome: "Hogwarts Legacy - Deluxe Edition"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/hogwarts-legacy-deluxe-edition"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/6307dd93ba5b7c0014a7502e/banners/jacjyy6j14rfyik2bbix.jpg"
+        antes: "299,99"
+        preco: "26,00"
+        desconto: 91
+        ate: "2027-01-11"
+      - nome: "Middle-earth: Shadow of War Definitive Edition"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/middle-earth-shadow-of-war-definitive-edition"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/5b841542881024053e889691/banners/wz70tttkiundcmoertig.jpg"
+        antes: "279,99"
+        preco: "12,49"
+        desconto: 95
+        ate: "2027-01-11"
       - nome: "Control Ultimate Edition"
         chave: "Steam"
         url: "https://www.nuuvem.com/br-pt/item/control-ultimate-edition"
@@ -150,13 +166,13 @@ grupos:
         preco: "9,98"
         desconto: 90
         ate: "2027-01-08"
-      - nome: "Resident Evil 2"
+      - nome: "Darksiders II: Deathinitive Edition"
         chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/resident-evil-2-biohazard-re-2"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/5be42e2d2a1c6e697d85c92e/banners/hpjy3dx20zc4oyx59zjv.jpg"
-        antes: "169,00"
-        preco: "27,90"
-        desconto: 83
+        url: "https://www.nuuvem.com/br-pt/item/darksiders-ii-deathinitive-edition"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/563ba52a69702d0c6b004c3c/banners/twtykta3oixtbpm2xaey.jpg"
+        antes: "55,99"
+        preco: "8,39"
+        desconto: 85
         ate: "2027-01-08"
       - nome: "Sword Art Online: Hollow Realization Deluxe Edition"
         chave: "Steam"
@@ -166,19 +182,3 @@ grupos:
         preco: "22,74"
         desconto: 75
         ate: "2027-01-12"
-      - nome: "Darksiders II: Deathinitive Edition"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/darksiders-ii-deathinitive-edition"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/563ba52a69702d0c6b004c3c/banners/twtykta3oixtbpm2xaey.jpg"
-        antes: "55,99"
-        preco: "8,39"
-        desconto: 85
-        ate: "2027-01-08"
-      - nome: "Fallout 4"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/fallout-4"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/557dbb9869702d0a9c20a500/banners/ugk3ltu9lfjk8xohbcin.jpg"
-        antes: "59,99"
-        preco: "14,99"
-        desconto: 75
-        ate: "2027-01-04 14:30"
