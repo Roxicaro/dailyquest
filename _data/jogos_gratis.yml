@@ -13,26 +13,26 @@
 # O item do primeiro grupo que acaba antes vira o destaque da página, com contagem regressiva.
 # Datas sempre entre aspas. Um grupo sem nenhum item visível some da página.
 
-atualizado: "2026-12-25"
+atualizado: "2026-12-28"
 
 grupos:
   - nome: Para resgatar e guardar
     itens:
-      - nome: "Sea of Stars: Sunset Edition"
-        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1244090/2e96ccd2714fafb5a8df7ddd97ff01fef2096b29/header.jpg?t=1796951944"
+      - nome: Monument Valley 3
+        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3132930/c0db70a357f790d3ab1ec4058f9bc746297032a4/header.jpg?t=1775663813"
         loja: Epic Games Store
         plataformas: PC
-        texto: RPG por turnos inspirado nos clássicos.
-        de: "2026-12-24 13:00"
-        ate: "2026-12-25 13:00"
+        texto: Quebra-cabeças com arquitetura impossível.
+        de: "2026-12-27 13:00"
+        ate: "2026-12-28 13:00"
         link: https://store.epicgames.com/pt-BR/free-games
         botao: Resgatar
       - nome: Jogo misterioso da Epic
         loja: Epic Games Store
         plataformas: PC
         texto: A Epic só revela o nome na hora da troca.
-        de: "2026-12-25 13:00"
-        ate: "2026-12-26 13:00"
+        de: "2026-12-28 13:00"
+        ate: "2026-12-29 13:00"
         link: https://store.epicgames.com/pt-BR/free-games
         botao: Resgatar
       - nome: Presentes de Natal do Marvel Rivals
@@ -58,6 +58,21 @@ grupos:
         ate: "2026-12-31"
         link: https://store.playstation.com/pt-br/product/UP8236-PPSA19115_00-0215443120330132
         botao: Resgatar
+      - nome: Acessórios do Giftsplosion no Roblox
+        loja: Roblox
+        plataformas: PC, consoles e celular
+        texto: Itens para o avatar em missões de 29 experiências.
+        ate: "2026-12-31"
+        link: https://pavegames.com.br/roblox-giftsplosion-acessorios-gratis-missoes/
+        botao: Detalhes
+      - nome: Bisão Lenda da Década no Free Fire
+        loja: Free Fire
+        plataformas: Celular
+        texto: Arma evolutiva grátis para quem entrar no jogo no período.
+        de: "2027-01-01"
+        ate: "2027-01-07"
+        link: https://pavegames.com.br/free-fire-evo-bisao-lenda-da-decada-gratis-2027/
+        botao: Detalhes
 
   - nome: Por tempo limitado
     itens: []
@@ -104,3 +119,15 @@ grupos:
         plataformas: PC
         texto: Aventura de mistério num hotel abandonado. O jogo completo sai em 18/1/2027.
         link: https://gamingroute.com/curse-crimson-stag-release-date/
+      - nome: Conquest 2027
+        loja: PlayStation Store
+        plataformas: PS5
+        texto: Guerra com veículos futuristas. O modo online exige PS Plus.
+        link: https://antihype.com.br/c/games/jogos-gratis-ps5-ps4-dezembro-2026-sem-ps-plus/
+        botao: Detalhes
+      - nome: Aquapark io
+        loja: PlayStation Store
+        plataformas: PS4
+        texto: Corrida em toboágua para até quatro pessoas na mesma tela.
+        link: https://antihype.com.br/c/games/jogos-gratis-ps5-ps4-dezembro-2026-sem-ps-plus/
+        botao: Detalhes

@@ -6,7 +6,7 @@
 #   ate: "AAAA-MM-DD" (vale até o fim do dia) ou "AAAA-MM-DD HH:MM", horário de Brasília.
 #        O item some sozinho depois disso. Sem data de término, não entra aqui.
 
-atualizado: "2026-12-25"
+atualizado: "2026-12-28"
 
 itens:
   - nome: "The Witcher 3: Wild Hunt - Remastered"
@@ -25,14 +25,30 @@ itens:
     preco: "174,65"
     desconto: 30
     ate: "2027-01-09"
-  - nome: "Nioh 3"
-    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681010/a21264e9fd476dcb2901c2432b598107d024c5a8/header.jpg?t=1796892629"
-    plataforma: "PS5"
-    link: "https://www.dekudeals.com/items/nioh-3?country=br"
-    antes: "399,90"
-    preco: "163,95"
-    desconto: 59
+  - nome: "Marvel's Guardians of the Galaxy"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1088850/bdbf8be37e665ba0e6f44111e3665d280f13ed16/header.jpg?t=1780588517"
+    plataforma: "PS4 e PS5"
+    link: "https://store.playstation.com/pt-br/product/UP0082-PPSA01748_00-DXM0000000000001"
+    antes: "299,90"
+    preco: "44,98"
+    desconto: 85
     ate: "2027-01-09"
+  - nome: "Sekiro: Shadows Die Twice"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg?t=1762888662"
+    plataforma: "Xbox"
+    link: "https://www.xbox.com/pt-BR/games/store/sekiro-shadows-die-twice-goty-edition/bqd5wrrp2d6q"
+    antes: "199,00"
+    preco: "99,50"
+    desconto: 50
+    ate: "2027-01-07"
+  - nome: "Sonic Racing: CrossWorlds"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2486820/e7b86da4d077e016da7f888bb1618a9fce2159be/header_alt_assets_22.jpg?t=1797974667"
+    plataforma: "Switch e Switch 2"
+    link: "https://www.dekudeals.com/items/sonic-racing-crossworlds?country=br"
+    antes: "167,90"
+    preco: "83,95"
+    desconto: 50
+    ate: "2027-01-04"
     nota: "Menor preço da história"
   - nome: "Hades II"
     imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/91ac334a2c137d08968ccc0bc474a02579602100/header.jpg?t=1779901265"
@@ -58,14 +74,6 @@ itens:
     preco: "111,97"
     desconto: 72
     ate: "2027-01-09"
-  - nome: "LEGO Harry Potter Collection"
-    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2950340/header.jpg?t=1781547985"
-    plataforma: "Xbox"
-    link: "https://www.xbox.com/pt-BR/games/store/lego-harry-potter-collection/c3qj2z8q7hfr"
-    antes: "99,99"
-    preco: "14,99"
-    desconto: 85
-    ate: "2027-01-07"
   - nome: "Stellar Blade"
     imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3489700/header.jpg?t=1776466244"
     plataforma: "PS5"
@@ -75,14 +83,6 @@ itens:
     desconto: 58
     ate: "2027-01-09"
     nota: "Menor preço da história"
-  - nome: "Kingdom Come: Deliverance II"
-    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1771300/3b3bcdecd51d41df8efbddb97fa87034238ba99f/header.jpg?t=1797938913"
-    plataforma: "Xbox"
-    link: "https://www.xbox.com/pt-BR/games/store/kingdom-come-deliverance-ii/9n4w31hsmvvd"
-    antes: "350,00"
-    preco: "122,50"
-    desconto: 65
-    ate: "2027-01-07"
   - nome: "Hollow Knight: Silksong"
     imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/825cc71ed73a41c2c172be2ed8c4d970838a4720/header.jpg?t=1797001238"
     plataforma: "Switch e Switch 2"
@@ -100,12 +100,10 @@ itens:
     preco: "29,99"
     desconto: 90
     ate: "2026-12-31"
-  - nome: "Sea of Stars"
-    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1244090/2e96ccd2714fafb5a8df7ddd97ff01fef2096b29/header.jpg?t=1796951944"
-    plataforma: "Switch e Switch 2"
-    link: "https://www.dekudeals.com/items/sea-of-stars?country=br"
-    antes: "99,99"
-    preco: "49,99"
-    desconto: 50
-    ate: "2027-01-04"
-    nota: "Iguala o menor preço"
+  - nome: "Kingdom Hearts All-In-One Package"
+    plataforma: "PS4"
+    link: "https://store.playstation.com/pt-br/product/UP0082-CUSA12031_00-COLLECTION300000"
+    antes: "427,50"
+    preco: "256,50"
+    desconto: 40
+    ate: "2027-01-09 04:59"
