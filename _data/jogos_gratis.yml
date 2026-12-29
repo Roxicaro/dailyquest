@@ -13,28 +13,34 @@
 # O item do primeiro grupo que acaba antes vira o destaque da página, com contagem regressiva.
 # Datas sempre entre aspas. Um grupo sem nenhum item visível some da página.
 
-atualizado: "2026-12-28"
+atualizado: "2026-12-29"
 
 grupos:
   - nome: Para resgatar e guardar
     itens:
-      - nome: Monument Valley 3
-        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3132930/c0db70a357f790d3ab1ec4058f9bc746297032a4/header.jpg?t=1775663813"
+      - nome: "Alien: Isolation"
+        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/214490/header.jpg?t=1793034411"
         loja: Epic Games Store
         plataformas: PC
-        texto: Quebra-cabeças com arquitetura impossível.
-        de: "2026-12-27 13:00"
-        ate: "2026-12-28 13:00"
+        texto: Terror de sobrevivência numa estação espacial, com o alienígena do filme de 1979.
+        de: "2026-12-28 13:00"
+        ate: "2026-12-29 13:00"
         link: https://store.epicgames.com/pt-BR/free-games
         botao: Resgatar
       - nome: Jogo misterioso da Epic
         loja: Epic Games Store
         plataformas: PC
         texto: A Epic só revela o nome na hora da troca.
-        de: "2026-12-28 13:00"
-        ate: "2026-12-29 13:00"
+        de: "2026-12-29 13:00"
+        ate: "2026-12-30 13:00"
         link: https://store.epicgames.com/pt-BR/free-games
         botao: Resgatar
+      - nome: Picape Nova Alvorada no Free Fire
+        loja: Free Fire
+        plataformas: Celular
+        texto: Skin de veículo para quem somar 40 km em partidas ranqueadas, sem gastar diamantes.
+        link: https://pavegames.com.br/free-fire-picape-nova-alvorada-gratis-evento-2027/
+        botao: Detalhes
       - nome: Presentes de Natal do Marvel Rivals
         imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/f106388f368f46b5c6d70831968a5d7e79665efb/header_alt_assets_11.jpg?t=1798186226"
         loja: Marvel Rivals
