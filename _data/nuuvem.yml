@@ -1,6 +1,6 @@
 # Gerado por scripts/nuuvem.py. Não edite à mão: a rotina diária refaz este arquivo.
 # O link de parceiro é montado na página, a partir de nuuvem_parceiro em _config.yml.
-atualizado: "2026-12-29 07:52"
+atualizado: "2026-12-30 08:21"
 grupos:
   - nome: "Mais vendidos com desconto"
     itens:
@@ -28,14 +28,6 @@ grupos:
         preco: "169,90"
         desconto: 38
         ate: "2027-01-12"
-      - nome: "Silent Hill Homecoming"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/silent-hill-homecoming"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/557dbbf869702d0a9c24c700/banners/flolkkxvf5dq0datgihj.jpg"
-        antes: "34,99"
-        preco: "6,99"
-        desconto: 80
-        ate: "2027-01-08"
       - nome: "Resident Evil Requiem"
         chave: "Steam"
         url: "https://www.nuuvem.com/br-pt/item/resident-evil-requiem"
@@ -52,13 +44,13 @@ grupos:
         preco: "32,99"
         desconto: 80
         ate: "2027-01-08"
-      - nome: "Shovel Knight: Treasure Trove"
+      - nome: "Silent Hill Homecoming"
         chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/shovel-knight-treasure-trove"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/5e330d60fd89590d3d4d824a/banners/r4gwuxomsyqmcx10djmd.jpg"
-        antes: "75,49"
-        preco: "49,82"
-        desconto: 34
+        url: "https://www.nuuvem.com/br-pt/item/silent-hill-homecoming"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/557dbbf869702d0a9c24c700/banners/flolkkxvf5dq0datgihj.jpg"
+        antes: "34,99"
+        preco: "6,99"
+        desconto: 80
         ate: "2027-01-08"
       - nome: "Marvel's Spider-Man Remastered"
         chave: "Steam"
@@ -68,6 +60,14 @@ grupos:
         preco: "89,90"
         desconto: 64
         ate: "2027-01-04 13:30"
+      - nome: "Shovel Knight: Treasure Trove"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/shovel-knight-treasure-trove"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/5e330d60fd89590d3d4d824a/banners/r4gwuxomsyqmcx10djmd.jpg"
+        antes: "75,49"
+        preco: "49,82"
+        desconto: 34
+        ate: "2027-01-08"
       - nome: "Far Cry 3"
         chave: "Ubisoft Connect"
         url: "https://www.nuuvem.com/br-pt/item/far-cry-3"
@@ -75,6 +75,14 @@ grupos:
         antes: "59,99"
         preco: "11,99"
         desconto: 80
+        ate: "2027-01-08"
+      - nome: "Final Fantasy VII Remake Intergrade"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/final-fantasy-vii-remake-intergrade"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/68962ddf870a80f6b94eb2d1/banner/wyfwnnmnznvvju8wp08z.jpg"
+        antes: "174,90"
+        preco: "29,99"
+        desconto: 82
         ate: "2027-01-08"
       - nome: "The Last of Us Part II Remastered"
         chave: "Steam"
@@ -84,32 +92,6 @@ grupos:
         preco: "119,90"
         desconto: 40
         ate: "2027-01-04 13:30"
-      - nome: "Final Fantasy VII Remake Intergrade"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/final-fantasy-vii-remake-intergrade"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/68962ddf870a80f6b94eb2d1/banner/wyfwnnmnznvvju8wp08z.jpg"
-        antes: "174,90"
-        preco: "29,99"
-        desconto: 82
-        ate: "2027-01-08"
-      - nome: "Silent Hill 2"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/silent-hill-2"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/6477899981a113001642b724/banners/pojnwuic1hekneagnqga.jpg"
-        antes: "285,36"
-        preco: "79,90"
-        desconto: 72
-        ate: "2027-01-08"
-      - nome: "Dying Light 2 Stay Human: Reloaded Edition"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/dying-light-2-stay-human-reloaded-edition"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/60b142dba3f8b14d12ea102d/banners/v1ta5sswsznzncczchbp.jpg"
-        antes: "249,00"
-        preco: "22,40"
-        desconto: 91
-        ate: "2027-01-04 14:30"
-  - nome: "Por até R$ 30"
-    itens:
       - nome: "Darksiders II: Deathinitive Edition"
         chave: "Steam"
         url: "https://www.nuuvem.com/br-pt/item/darksiders-ii-deathinitive-edition"
@@ -118,14 +100,16 @@ grupos:
         preco: "8,39"
         desconto: 85
         ate: "2027-01-08"
-      - nome: "Batman Arkham Collection"
+      - nome: "007 First Light: Deluxe Edition"
         chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/batman-arkham-collection"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/61437f66a3f8b1386fb570e3/banners/dzgtvpre3btb2l6i9ife.jpg"
-        antes: "279,99"
-        preco: "24,49"
-        desconto: 91
-        ate: "2027-01-11"
+        url: "https://www.nuuvem.com/br-pt/item/007-first-light-deluxe-edition"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/6928be69fbf37847b4fdc915/banners/q1p8fnkc9dbajqcuzr9j.jpg"
+        antes: "339,90"
+        preco: "139,90"
+        desconto: 58
+        ate: "2027-01-04 20:29"
+  - nome: "Por até R$ 30"
+    itens:
       - nome: "Hogwarts Legacy - Deluxe Edition"
         chave: "Steam"
         url: "https://www.nuuvem.com/br-pt/item/hogwarts-legacy-deluxe-edition"
@@ -134,13 +118,29 @@ grupos:
         preco: "26,00"
         desconto: 91
         ate: "2027-01-11"
-      - nome: "Far Cry 4"
-        chave: "Ubisoft Connect"
-        url: "https://www.nuuvem.com/br-pt/item/far-cry-4"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/557dbc4f69702d0a9c0ee500/banners/deecllwth2ox1q9xct9m.jpg"
-        antes: "89,99"
-        preco: "17,99"
-        desconto: 80
+      - nome: "Dying Light 2 Stay Human: Reloaded Edition"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/dying-light-2-stay-human-reloaded-edition"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/60b142dba3f8b14d12ea102d/banners/v1ta5sswsznzncczchbp.jpg"
+        antes: "249,00"
+        preco: "22,40"
+        desconto: 91
+        ate: "2027-01-04 14:30"
+      - nome: "Batman Arkham Collection"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/batman-arkham-collection"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/61437f66a3f8b1386fb570e3/banners/dzgtvpre3btb2l6i9ife.jpg"
+        antes: "279,99"
+        preco: "24,49"
+        desconto: 91
+        ate: "2027-01-11"
+      - nome: "The Long Dark"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/long-dark"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/59f33df4efd2f069990002ea/banners/dvgxavhk81rjtanvxlvg.jpg"
+        antes: "89,00"
+        preco: "22,23"
+        desconto: 75
         ate: "2027-01-08"
       - nome: "Mortal Kombat 11"
         chave: "Steam"
@@ -158,14 +158,6 @@ grupos:
         preco: "27,90"
         desconto: 83
         ate: "2027-01-08"
-      - nome: "The Long Dark"
-        chave: "Steam"
-        url: "https://www.nuuvem.com/br-pt/item/long-dark"
-        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/59f33df4efd2f069990002ea/banners/dvgxavhk81rjtanvxlvg.jpg"
-        antes: "89,00"
-        preco: "22,23"
-        desconto: 75
-        ate: "2027-01-08"
       - nome: "LEGO Marvel Super Heroes 2: Deluxe Edition"
         chave: "Steam"
         url: "https://www.nuuvem.com/br-pt/item/lego-marvel-super-heroes-2-deluxe-edition"
@@ -180,5 +172,13 @@ grupos:
         imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/5b841542881024053e889691/banners/wz70tttkiundcmoertig.jpg"
         antes: "279,99"
         preco: "12,49"
+        desconto: 95
+        ate: "2027-01-11"
+      - nome: "LEGO DC Super-Villains - Deluxe Edition"
+        chave: "Steam"
+        url: "https://www.nuuvem.com/br-pt/item/lego-dc-super-villains-deluxe"
+        imagem: "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/5bb5534b881024716290d5c4/banners/unj08go4hio7q1x7xsrr.jpg"
+        antes: "254,99"
+        preco: "12,74"
         desconto: 95
         ate: "2027-01-11"

@@ -13,26 +13,26 @@
 # O item do primeiro grupo que acaba antes vira o destaque da página, com contagem regressiva.
 # Datas sempre entre aspas. Um grupo sem nenhum item visível some da página.
 
-atualizado: "2026-12-29"
+atualizado: "2026-12-30"
 
 grupos:
   - nome: Para resgatar e guardar
     itens:
-      - nome: "Alien: Isolation"
-        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/214490/header.jpg?t=1793034411"
+      - nome: The Survivalists
+        imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/897450/header.jpg?t=1784119159"
         loja: Epic Games Store
         plataformas: PC
-        texto: Terror de sobrevivência numa estação espacial, com o alienígena do filme de 1979.
-        de: "2026-12-28 13:00"
-        ate: "2026-12-29 13:00"
+        texto: Sobrevivência numa ilha deserta, com macacos que aprendem a ajudar.
+        de: "2026-12-29 13:00"
+        ate: "2026-12-30 13:00"
         link: https://store.epicgames.com/pt-BR/free-games
         botao: Resgatar
       - nome: Jogo misterioso da Epic
         loja: Epic Games Store
         plataformas: PC
         texto: A Epic só revela o nome na hora da troca.
-        de: "2026-12-29 13:00"
-        ate: "2026-12-30 13:00"
+        de: "2026-12-30 13:00"
+        ate: "2026-12-31 13:00"
         link: https://store.epicgames.com/pt-BR/free-games
         botao: Resgatar
       - nome: Picape Nova Alvorada no Free Fire
