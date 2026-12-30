@@ -6,7 +6,7 @@
 #   ate: "AAAA-MM-DD" (vale até o fim do dia) ou "AAAA-MM-DD HH:MM", horário de Brasília.
 #        O item some sozinho depois disso. Sem data de término, não entra aqui.
 
-atualizado: "2026-12-30"
+atualizado: "2026-12-31"
 
 itens:
   - nome: "Grand Theft Auto IV"
@@ -24,6 +24,14 @@ itens:
     preco: "74,97"
     desconto: 75
     ate: "2027-01-09"
+  - nome: "Red Dead Redemption"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2668510/header.jpg?t=1781132266"
+    plataforma: "Switch"
+    link: "https://www.dekudeals.com/items/red-dead-redemption?country=br"
+    antes: "299,00"
+    preco: "119,60"
+    desconto: 60
+    ate: "2027-01-06"
   - nome: "Battlefield 6"
     imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/c12d12ce3c7d217398d3fcad77427bfc9d57c570/header.jpg?t=1796745552"
     plataforma: "PS5"
@@ -56,15 +64,6 @@ itens:
     preco: "99,80"
     desconto: 60
     ate: "2027-01-09"
-  - nome: "Stellar Blade"
-    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3489700/header.jpg?t=1776466244"
-    plataforma: "PS5"
-    link: "https://www.dekudeals.com/items/stellar-blade?country=br"
-    antes: "349,90"
-    preco: "146,95"
-    desconto: 58
-    ate: "2027-01-09"
-    nota: "Menor preço da história"
   - nome: "Silent Hill f"
     imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2947440/7e5d923ac622bd1775ebc9b5d4b5b0a24bf5ed40/header.jpg?t=1770169624"
     plataforma: "PS5"
@@ -73,30 +72,29 @@ itens:
     preco: "111,97"
     desconto: 72
     ate: "2027-01-09"
-  - nome: "Marvel's Guardians of the Galaxy"
-    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1088850/bdbf8be37e665ba0e6f44111e3665d280f13ed16/header.jpg?t=1780588517"
+  - nome: "Lies of P"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1627720/header.jpg?t=1794963244"
     plataforma: "PS4 e PS5"
-    link: "https://store.playstation.com/pt-br/product/UP0082-PPSA01748_00-DXM0000000000001"
-    antes: "299,90"
-    preco: "44,98"
-    desconto: 85
+    link: "https://www.dekudeals.com/items/lies-of-p?country=br"
+    antes: "339,90"
+    preco: "169,95"
+    desconto: 50
     ate: "2027-01-09"
-  - nome: "Tomb Raider: Definitive Survivor Trilogy"
+  - nome: "Dying Light: The Beast"
+    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3008130/474a86847984d68aa1485734e450c0a86ada03b3/header.jpg?t=1797517442"
+    plataforma: "PS5"
+    link: "https://www.dekudeals.com/items/dying-light-the-beast?country=br"
+    antes: "299,90"
+    preco: "149,95"
+    desconto: 50
+    ate: "2027-01-09"
+  - nome: "Coleção LEGO Marvel"
     plataforma: "Xbox"
-    link: "https://www.xbox.com/pt-BR/games/store/tomb-raider-definitive-survivor-trilogy/9pg7mtr0mvp9"
-    antes: "262,86"
-    preco: "52,57"
-    desconto: 80
-    ate: "2027-01-06 20:59"
-  - nome: "Mortal Kombat 1"
-    imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971870/header.jpg?t=1778795130"
-    plataforma: "Switch"
-    link: "https://www.dekudeals.com/items/mortal-kombat-1?country=br"
-    antes: "199,99"
-    preco: "29,99"
+    link: "https://www.xbox.com/pt-BR/games/store/x/BPD060GWC3T0"
+    antes: "229,00"
+    preco: "34,35"
     desconto: 85
-    ate: "2026-12-31 04:00"
-    nota: "Menor preço da história"
+    ate: "2027-01-07 06:59"
   - nome: "Mewgenics"
     imagem: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686060/aa8075d11165fef4d4d0d09c156f0da0623b5da1/header.jpg?t=1788661023"
     plataforma: "Switch 2"
